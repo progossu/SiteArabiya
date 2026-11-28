@@ -6,7 +6,7 @@ import kotlinx.serialization.Serializable
 
 /**
  * Data model representing an Arabic verb with past (ماضٍ), present (مضارع),
- * masdar (مصدر), Russian translation, and verb form pattern (وزن / باب).
+ * imperative (أمر), masdar (مصدر), participles (اسم الفاعل والمفعول), root, pattern, and translation.
  */
 @Serializable
 data class Verb(
@@ -18,9 +18,25 @@ data class Verb(
     @SerialName("present")
     val present: String,
 
+    @SerializedName("imperative")
+    @SerialName("imperative")
+    val imperative: String = "",
+
     @SerializedName("masdar")
     @SerialName("masdar")
     val masdar: String,
+
+    @SerializedName("active_participle")
+    @SerialName("active_participle")
+    val activeParticiple: String = "",
+
+    @SerializedName("passive_participle")
+    @SerialName("passive_participle")
+    val passiveParticiple: String = "",
+
+    @SerializedName("root")
+    @SerialName("root")
+    val root: String = "",
 
     @SerializedName("meaning")
     @SerialName("meaning")

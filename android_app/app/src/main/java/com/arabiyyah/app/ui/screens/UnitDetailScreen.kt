@@ -40,6 +40,7 @@ import androidx.compose.material.icons.filled.FormatSize
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.ButtonDefaults
@@ -171,7 +172,8 @@ fun UnitDetailScreen(
     onBackClick: () -> Unit,
     onNavigateToVocabulary: (Int) -> Unit,
     onNavigateToVerbs: (Int) -> Unit,
-    onNavigateToCollocations: (Int) -> Unit
+    onNavigateToCollocations: (Int) -> Unit,
+    onNavigateToGrammar: (Int, Int) -> Unit = { _, _ -> }
 ) {
     val context = LocalContext.current
     var unitData by remember { mutableStateOf<UnitData?>(null) }
@@ -345,6 +347,15 @@ fun UnitDetailScreen(
                             tint = GoldAccent
                         )
                     }
+
+                    // Grammar & I'rab Screen Shortcut
+                    IconButton(onClick = { onNavigateToGrammar(unitNum, 0) }) {
+                        Icon(
+                            imageVector = Icons.Default.School,
+                            contentDescription = "Грамматика и и'раб",
+                            tint = GoldAccent
+                        )
+                    }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = EmeraldPrimary,
@@ -503,14 +514,15 @@ fun UnitDetailScreen(
                                         removeTashkeel(cleanArabicWord(it.word)) == bare
                             }
 
-                            // Match with verbs
+                            // Match with verbs (including imperative and participles)
                             val verbMatch = unit.verbs.firstOrNull {
-                                cleanArabicWord(it.past) == cleaned ||
-                                        cleanArabicWord(it.present) == cleaned ||
-                                        cleanArabicWord(it.masdar) == cleaned ||
-                                        removeTashkeel(cleanArabicWord(it.past)) == bare ||
-                                        removeTashkeel(cleanArabicWord(it.present)) == bare ||
-                                        removeTashkeel(cleanArabicWord(it.masdar)) == bare
+                                listOf(it.past, it.present, it.imperative, it.masdar, it.activeParticiple, it.passiveParticiple)
+                                    .any { f ->
+                                        f.isNotBlank() && f != "—" && (
+                                            cleanArabicWord(f) == cleaned ||
+                                            removeTashkeel(cleanArabicWord(f)) == bare
+                                        )
+                                    }
                             }
 
                             selectedWordForDialog = rawWord
@@ -602,6 +614,105 @@ fun UnitDetailScreen(
                                     Toast.makeText(context, "Словосочетание скопировано", Toast.LENGTH_SHORT).show()
                                 }
                             )
+                        }
+                    }
+                }
+
+                // Grammar & Morphology + Detailed I'rab Cards
+                if (unit.grammarBlocks.isNotEmpty() || unit.irabBlocks.isNotEmpty()) {
+                    item {
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 14.dp, vertical = 4.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            if (unit.grammarBlocks.isNotEmpty()) {
+                                Card(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(16.dp))
+                                        .clickable { onNavigateToGrammar(unitNum, 0) },
+                                    shape = RoundedCornerShape(16.dp),
+                                    colors = CardDefaults.cardColors(
+                                        containerColor = MaterialTheme.colorScheme.surface
+                                    ),
+                                    border = BorderStroke(1.dp, EmeraldPrimary.copy(alpha = 0.4f))
+                                ) {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(16.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                text = "القَوَاعِدُ النَّحْوِيَّةُ وَالصَّرْفُ",
+                                                style = ArabicTitleStyle.copy(
+                                                    fontSize = 18.sp,
+                                                    color = MaterialTheme.colorScheme.primary
+                                                )
+                                            )
+                                            Text(
+                                                text = "Грамматика, морфология и орфография (${unit.grammarBlocks.size} тем)",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        }
+                                        Icon(
+                                            imageVector = Icons.Default.School,
+                                            contentDescription = null,
+                                            tint = GoldAccent,
+                                            modifier = Modifier.size(28.dp)
+                                        )
+                                    }
+                                }
+                            }
+
+                            if (unit.irabBlocks.isNotEmpty()) {
+                                Card(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(16.dp))
+                                        .clickable { onNavigateToGrammar(unitNum, 1) },
+                                    shape = RoundedCornerShape(16.dp),
+                                    colors = CardDefaults.cardColors(
+                                        containerColor = MaterialTheme.colorScheme.surface
+                                    ),
+                                    border = BorderStroke(1.dp, GoldAccent.copy(alpha = 0.5f))
+                                ) {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(16.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                text = "الإِعْرَابُ التَّفْصِيلِيُّ",
+                                                style = ArabicTitleStyle.copy(
+                                                    fontSize = 18.sp,
+                                                    color = if (isDark) GoldAccent else EmeraldPrimary
+                                                )
+                                            )
+                                            Text(
+                                                text = "Подробный синтаксический разбор (${unit.irabBlocks.size} разбора)",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        }
+                                        Icon(
+                                            imageVector = Icons.Default.AutoStories,
+                                            contentDescription = null,
+                                            tint = GoldAccent,
+                                            modifier = Modifier.size(28.dp)
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
                 }

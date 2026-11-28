@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.RecordVoiceOver
+import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -86,7 +87,8 @@ fun UnitListScreen(
     onUnitClick: (Int) -> Unit,
     onOpenVocabulary: () -> Unit,
     onOpenVerbs: () -> Unit,
-    onOpenCollocations: () -> Unit
+    onOpenCollocations: () -> Unit,
+    onOpenGrammar: () -> Unit
 ) {
     val context = LocalContext.current
     var units by remember { mutableStateOf<List<UnitData>>(emptyList()) }
@@ -150,6 +152,13 @@ fun UnitListScreen(
                         Icon(
                             imageVector = Icons.Default.Diamond,
                             contentDescription = "التراكيب والعبارات",
+                            tint = GoldAccent
+                        )
+                    }
+                    IconButton(onClick = onOpenGrammar) {
+                        Icon(
+                            imageVector = Icons.Default.School,
+                            contentDescription = "القواعد والإعراب",
                             tint = GoldAccent
                         )
                     }
@@ -217,7 +226,7 @@ fun UnitListScreen(
                                     color = if (isDark) Color.White else OnEmeraldContainer
                                 )
                                 Text(
-                                    text = "8 разделов • 54 текста • 100% перевод каждого слова • Караоке и чтение шейха аль-Хусари",
+                                    text = "8 глав • 54 текста • 181 глагол • грамматика, морфология и и'раб • таджвид имени Аллаха",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = if (isDark) GoldAccent else EmeraldDark.copy(alpha = 0.85f),
                                     modifier = Modifier.padding(top = 2.dp)

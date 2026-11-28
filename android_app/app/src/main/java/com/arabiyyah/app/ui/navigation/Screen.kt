@@ -20,4 +20,7 @@ sealed class Screen(val route: String) {
             return if (unitNum != null) "collocations?unitNum=$unitNum" else "collocations"
         }
     }
+    object GrammarIrab : Screen("grammar_irab?unitNum={unitNum}&tab={tab}") {
+        fun createRoute(unitNum: Int = 1, tab: Int = 0): String = "grammar_irab?unitNum=$unitNum&tab=$tab"
+    }
 }

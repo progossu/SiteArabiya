@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
 /**
  * Data model representing an Arabic learning unit.
  * Contains paragraphs for reading, verbs with conjugations,
- * collocations (idioms/expressions), and vocabulary items.
+ * collocations, vocabulary, grammar/morphology blocks, and detailed i'rab.
  */
 @Serializable
 data class UnitData(
@@ -49,5 +49,13 @@ data class UnitData(
 
     @SerializedName("vocabulary")
     @SerialName("vocabulary")
-    val vocabulary: List<VocabWord> = emptyList()
+    val vocabulary: List<VocabWord> = emptyList(),
+
+    @SerializedName("grammar_blocks")
+    @SerialName("grammar_blocks")
+    val grammarBlocks: List<String> = emptyList(),
+
+    @SerializedName("irab_blocks")
+    @SerialName("irab_blocks")
+    val irabBlocks: List<String> = emptyList()
 )

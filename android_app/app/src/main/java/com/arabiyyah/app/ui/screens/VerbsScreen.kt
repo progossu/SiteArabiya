@@ -129,20 +129,34 @@ fun VerbsScreen(
             val pastBare = removeTashkeel(pastClean).lowercase()
             val presentClean = cleanArabicWord(item.verb.present)
             val presentBare = removeTashkeel(presentClean).lowercase()
+            val impClean = cleanArabicWord(item.verb.imperative)
+            val impBare = removeTashkeel(impClean).lowercase()
             val masdarClean = cleanArabicWord(item.verb.masdar)
             val masdarBare = removeTashkeel(masdarClean).lowercase()
+            val apClean = cleanArabicWord(item.verb.activeParticiple)
+            val apBare = removeTashkeel(apClean).lowercase()
+            val ppClean = cleanArabicWord(item.verb.passiveParticiple)
+            val ppBare = removeTashkeel(ppClean).lowercase()
             val meaning = item.verb.meaning.lowercase()
             val form = item.verb.form.lowercase()
+            val root = item.verb.root.lowercase()
 
             val matchesSearch = queryCleaned.isEmpty() ||
                     pastClean.contains(queryCleaned, ignoreCase = true) ||
                     pastBare.contains(queryBare, ignoreCase = true) ||
                     presentClean.contains(queryCleaned, ignoreCase = true) ||
                     presentBare.contains(queryBare, ignoreCase = true) ||
+                    impClean.contains(queryCleaned, ignoreCase = true) ||
+                    impBare.contains(queryBare, ignoreCase = true) ||
                     masdarClean.contains(queryCleaned, ignoreCase = true) ||
                     masdarBare.contains(queryBare, ignoreCase = true) ||
+                    apClean.contains(queryCleaned, ignoreCase = true) ||
+                    apBare.contains(queryBare, ignoreCase = true) ||
+                    ppClean.contains(queryCleaned, ignoreCase = true) ||
+                    ppBare.contains(queryBare, ignoreCase = true) ||
                     meaning.contains(queryCleaned, ignoreCase = true) ||
-                    form.contains(queryCleaned, ignoreCase = true)
+                    form.contains(queryCleaned, ignoreCase = true) ||
+                    root.contains(queryCleaned, ignoreCase = true)
 
             matchesUnit && matchesSearch
         }
@@ -161,7 +175,7 @@ fun VerbsScreen(
                             )
                         )
                         Text(
-                            text = "Глаголы (прошедшее, настоящее, масдар): ${filteredList.size}",
+                            text = "Глаголы (прош., наст., амр, масдар, причастия): ${filteredList.size}",
                             style = MaterialTheme.typography.bodySmall,
                             color = GoldAccent
                         )
@@ -351,19 +365,35 @@ private fun VerbCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Verb Form (e.g. Form IV / باب أفعل)
-                if (verb.form.isNotBlank()) {
-                    Surface(
-                        shape = RoundedCornerShape(8.dp),
-                        color = if (isDark) EmeraldPrimary else EmeraldContainer
-                    ) {
-                        Text(
-                            text = verb.form,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = if (isDark) Color.White else OnEmeraldContainer,
-                            fontWeight = FontWeight.Bold
-                        )
+                // Verb Form & Root badges
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    if (verb.form.isNotBlank()) {
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = if (isDark) EmeraldPrimary else EmeraldContainer
+                        ) {
+                            Text(
+                                text = verb.form,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (isDark) Color.White else OnEmeraldContainer,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                    if (verb.root.isNotBlank()) {
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant
+                        ) {
+                            Text(
+                                text = verb.root,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontWeight = FontWeight.Medium
+                            )
+                        }
                     }
                 }
 
@@ -384,38 +414,82 @@ private fun VerbCard(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // 3-Column Conjugation Table: Past (الماضي), Present (المضارع), Masdar (المصدر)
+            // Row 1 (RTL): Past (الماضي), Present (المضارع), Imperative (الأمر)
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    // Column 1: الماضي (Past)
-                    VerbColumnCell(
-                        label = "الماضي",
-                        arabicText = verb.past,
-                        isAudioPlaying = currentPlayingWord == verb.past || currentPlayingWord == cleanArabicWord(verb.past),
-                        onPlayAudio = { onPlayWord(verb.past) },
-                        modifier = Modifier.weight(1f)
-                    )
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        VerbColumnCell(
+                            label = "الْمَاضِي",
+                            arabicText = verb.past,
+                            isAudioPlaying = currentPlayingWord == verb.past || currentPlayingWord == cleanArabicWord(verb.past),
+                            onPlayAudio = { onPlayWord(verb.past.substringBefore("/").substringBefore("(").trim()) },
+                            modifier = Modifier.weight(1f)
+                        )
 
-                    // Column 2: المضارع (Present)
-                    VerbColumnCell(
-                        label = "المضارع",
-                        arabicText = verb.present,
-                        isAudioPlaying = currentPlayingWord == verb.present || currentPlayingWord == cleanArabicWord(verb.present),
-                        onPlayAudio = { onPlayWord(verb.present) },
-                        modifier = Modifier.weight(1f)
-                    )
+                        VerbColumnCell(
+                            label = "الْمُضَارِعُ",
+                            arabicText = verb.present,
+                            isAudioPlaying = currentPlayingWord == verb.present || currentPlayingWord == cleanArabicWord(verb.present),
+                            onPlayAudio = { onPlayWord(verb.present.substringBefore("/").substringBefore("(").trim()) },
+                            modifier = Modifier.weight(1f)
+                        )
 
-                    // Column 3: المصدر (Masdar)
-                    VerbColumnCell(
-                        label = "المصدر",
-                        arabicText = verb.masdar,
-                        isAudioPlaying = currentPlayingWord == verb.masdar || currentPlayingWord == cleanArabicWord(verb.masdar),
-                        onPlayAudio = { onPlayWord(verb.masdar) },
-                        modifier = Modifier.weight(1f)
-                    )
+                        VerbColumnCell(
+                            label = "الْأَمْرُ",
+                            arabicText = verb.imperative.ifBlank { "—" },
+                            isAudioPlaying = verb.imperative.isNotBlank() && (currentPlayingWord == verb.imperative || currentPlayingWord == cleanArabicWord(verb.imperative)),
+                            onPlayAudio = {
+                                val firstForm = verb.imperative.substringBefore("/").substringBefore("(").trim()
+                                if (firstForm.isNotBlank() && firstForm != "—") onPlayWord(firstForm)
+                            },
+                            showPlayButton = verb.imperative.isNotBlank() && verb.imperative != "—",
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    // Row 2 (RTL): Masdar (المصدر), Active Participle (اسم الفاعل), Passive Participle (اسم المفعول)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        VerbColumnCell(
+                            label = "الْمَصْدَرُ",
+                            arabicText = verb.masdar,
+                            isAudioPlaying = currentPlayingWord == verb.masdar || currentPlayingWord == cleanArabicWord(verb.masdar),
+                            onPlayAudio = { onPlayWord(verb.masdar.substringBefore("/").substringBefore("(").trim()) },
+                            showPlayButton = verb.masdar.isNotBlank() && verb.masdar != "—",
+                            modifier = Modifier.weight(1f)
+                        )
+
+                        VerbColumnCell(
+                            label = "اسْمُ الْفَاعِلِ",
+                            arabicText = verb.activeParticiple.ifBlank { "—" },
+                            isAudioPlaying = verb.activeParticiple.isNotBlank() && (currentPlayingWord == verb.activeParticiple || currentPlayingWord == cleanArabicWord(verb.activeParticiple)),
+                            onPlayAudio = {
+                                val firstForm = verb.activeParticiple.substringBefore("/").substringBefore("(").trim()
+                                if (firstForm.isNotBlank() && firstForm != "—") onPlayWord(firstForm)
+                            },
+                            showPlayButton = verb.activeParticiple.isNotBlank() && verb.activeParticiple != "—",
+                            modifier = Modifier.weight(1f)
+                        )
+
+                        VerbColumnCell(
+                            label = "اسْمُ الْمَفْعُولِ",
+                            arabicText = verb.passiveParticiple.ifBlank { "—" },
+                            isAudioPlaying = verb.passiveParticiple.isNotBlank() && (currentPlayingWord == verb.passiveParticiple || currentPlayingWord == cleanArabicWord(verb.passiveParticiple)),
+                            onPlayAudio = {
+                                val firstForm = verb.passiveParticiple.substringBefore("/").substringBefore("(").trim()
+                                if (firstForm.isNotBlank() && firstForm != "—") onPlayWord(firstForm)
+                            },
+                            showPlayButton = verb.passiveParticiple.isNotBlank() && verb.passiveParticiple != "—",
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
                 }
             }
 
@@ -440,7 +514,8 @@ private fun VerbColumnCell(
     arabicText: String,
     isAudioPlaying: Boolean,
     onPlayAudio: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showPlayButton: Boolean = true
 ) {
     Column(
         modifier = modifier.padding(horizontal = 4.dp),
@@ -455,26 +530,28 @@ private fun VerbColumnCell(
         Text(
             text = arabicText,
             style = ArabicWordStyle.copy(
-                fontSize = 20.sp,
+                fontSize = 18.sp,
                 color = MaterialTheme.colorScheme.primary,
                 textAlign = TextAlign.Center
             )
         )
-        Spacer(modifier = Modifier.height(6.dp))
-        FilledIconButton(
-            onClick = onPlayAudio,
-            modifier = Modifier.size(34.dp),
-            shape = CircleShape,
-            colors = IconButtonDefaults.filledIconButtonColors(
-                containerColor = if (isAudioPlaying) GoldAccent else EmeraldPrimary.copy(alpha = 0.1f),
-                contentColor = if (isAudioPlaying) EmeraldDark else EmeraldPrimary
-            )
-        ) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                contentDescription = "استماع",
-                modifier = Modifier.size(18.dp)
-            )
+        if (showPlayButton) {
+            Spacer(modifier = Modifier.height(6.dp))
+            FilledIconButton(
+                onClick = onPlayAudio,
+                modifier = Modifier.size(32.dp),
+                shape = CircleShape,
+                colors = IconButtonDefaults.filledIconButtonColors(
+                    containerColor = if (isAudioPlaying) GoldAccent else EmeraldPrimary.copy(alpha = 0.1f),
+                    contentColor = if (isAudioPlaying) EmeraldDark else EmeraldPrimary
+                )
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                    contentDescription = "استماع",
+                    modifier = Modifier.size(16.dp)
+                )
+            }
         }
     }
 }

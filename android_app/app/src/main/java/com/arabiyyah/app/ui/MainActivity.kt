@@ -25,6 +25,7 @@ import com.arabiyyah.app.audio.AudioPlayerManager
 import com.arabiyyah.app.ui.components.LocalAudioPlayerManager
 import com.arabiyyah.app.ui.navigation.Screen
 import com.arabiyyah.app.ui.screens.CollocationsScreen
+import com.arabiyyah.app.ui.screens.GrammarIrabScreen
 import com.arabiyyah.app.ui.screens.UnitDetailScreen
 import com.arabiyyah.app.ui.screens.UnitListScreen
 import com.arabiyyah.app.ui.screens.VocabularyScreen
@@ -112,6 +113,9 @@ fun ArabiyyahNavHost(
                 },
                 onOpenCollocations = {
                     navController.navigate(Screen.Collocations.createRoute(null))
+                },
+                onOpenGrammar = {
+                    navController.navigate(Screen.GrammarIrab.createRoute(1, 0))
                 }
             )
         }
@@ -141,6 +145,9 @@ fun ArabiyyahNavHost(
                 },
                 onNavigateToCollocations = { uNum ->
                     navController.navigate(Screen.Collocations.createRoute(uNum))
+                },
+                onNavigateToGrammar = { uNum, tab ->
+                    navController.navigate(Screen.GrammarIrab.createRoute(uNum, tab))
                 }
             )
         }
@@ -202,6 +209,31 @@ fun ArabiyyahNavHost(
             CollocationsScreen(
                 initialUnitNum = unitNumArg,
                 audioPlayerManager = audioPlayerManager,
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        // 6. Grammar, Morphology & Detailed I'rab
+        composable(
+            route = Screen.GrammarIrab.route,
+            arguments = listOf(
+                navArgument("unitNum") {
+                    type = NavType.IntType
+                    defaultValue = 1
+                },
+                navArgument("tab") {
+                    type = NavType.IntType
+                    defaultValue = 0
+                }
+            )
+        ) { backStackEntry ->
+            val unitNumArg = backStackEntry.arguments?.getInt("unitNum") ?: 1
+            val tabArg = backStackEntry.arguments?.getInt("tab") ?: 0
+            GrammarIrabScreen(
+                initialUnitNum = unitNumArg,
+                initialTab = tabArg,
                 onBackClick = {
                     navController.popBackStack()
                 }

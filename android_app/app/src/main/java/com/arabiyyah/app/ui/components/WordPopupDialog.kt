@@ -244,36 +244,81 @@ fun WordPopupDialog(
                             if (verbMatch != null) {
                                 Spacer(modifier = Modifier.height(10.dp))
                                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                                    Row(
+                                    Column(
                                         modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceEvenly
+                                        verticalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
-                                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            Text("الْمَاضِي", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                            Text(verbMatch.past, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.SpaceEvenly
+                                        ) {
+                                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                                Text("الْمَاضِي", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                Text(verbMatch.past, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                                            }
+                                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                                Text("الْمُضَارِعُ", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                Text(verbMatch.present, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                                            }
+                                            if (verbMatch.imperative.isNotBlank() && verbMatch.imperative != "—") {
+                                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                                    Text("الْأَمْرُ", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                    Text(verbMatch.imperative, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                                                }
+                                            }
                                         }
-                                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            Text("الْمُضَارِعُ", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                            Text(verbMatch.present, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
-                                        }
-                                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            Text("الْمَصْدَرُ", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                            Text(verbMatch.masdar, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.SpaceEvenly
+                                        ) {
+                                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                                Text("الْمَصْدَرُ", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                Text(verbMatch.masdar, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                                            }
+                                            if (verbMatch.activeParticiple.isNotBlank() && verbMatch.activeParticiple != "—") {
+                                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                                    Text("اسْمُ الْفَاعِلِ", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                    Text(verbMatch.activeParticiple, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                                                }
+                                            }
+                                            if (verbMatch.passiveParticiple.isNotBlank() && verbMatch.passiveParticiple != "—") {
+                                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                                    Text("اسْمُ الْمَفْعُولِ", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                    Text(verbMatch.passiveParticiple, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                                                }
+                                            }
                                         }
                                     }
                                 }
-                                if (verbMatch.form.isNotBlank()) {
-                                    Spacer(modifier = Modifier.height(6.dp))
-                                    Surface(
-                                        shape = RoundedCornerShape(6.dp),
-                                        color = if (isDark) Color(0xFF334155) else GoldContainer
-                                    ) {
-                                        Text(
-                                            text = "الْوَزْنُ: ${verbMatch.form}",
-                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = if (isDark) GoldAccent else OnGoldContainer
-                                        )
+                                if (verbMatch.form.isNotBlank() || verbMatch.root.isNotBlank()) {
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        if (verbMatch.form.isNotBlank()) {
+                                            Surface(
+                                                shape = RoundedCornerShape(6.dp),
+                                                color = if (isDark) Color(0xFF334155) else GoldContainer
+                                            ) {
+                                                Text(
+                                                    text = "الْوَزْنُ: ${verbMatch.form}",
+                                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = if (isDark) GoldAccent else OnGoldContainer
+                                                )
+                                            }
+                                        }
+                                        if (verbMatch.root.isNotBlank()) {
+                                            Surface(
+                                                shape = RoundedCornerShape(6.dp),
+                                                color = if (isDark) EmeraldPrimary else EmeraldContainer
+                                            ) {
+                                                Text(
+                                                    text = verbMatch.root,
+                                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = if (isDark) Color.White else OnEmeraldContainer
+                                                )
+                                            }
+                                        }
                                     }
                                 }
                             }
