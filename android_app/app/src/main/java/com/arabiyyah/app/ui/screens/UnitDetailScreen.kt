@@ -138,7 +138,7 @@ fun parseParagraphSegments(rawText: String): Pair<List<ParagraphSegment>, Int> {
         val range = match.range
         if (range.first > lastIndex) {
             val textPart = text.substring(lastIndex, range.first)
-            val words = textPart.split(Regex("\\s+")).filter { it.isNotBlank() }
+            val words = textPart.split(Regex("\\s+")).filter { it.isNotBlank() && !Regex("^[•\\-—…]+$").matches(it.trim()) }
             val indexedWords = words.map { word -> Pair(wordCounter++, word) }
             if (indexedWords.isNotEmpty()) {
                 segments.add(ParagraphSegment.TextSegment(indexedWords))
@@ -153,7 +153,7 @@ fun parseParagraphSegments(rawText: String): Pair<List<ParagraphSegment>, Int> {
 
     if (lastIndex < text.length) {
         val textPart = text.substring(lastIndex)
-        val words = textPart.split(Regex("\\s+")).filter { it.isNotBlank() }
+        val words = textPart.split(Regex("\\s+")).filter { it.isNotBlank() && !Regex("^[•\\-—…]+$").matches(it.trim()) }
         val indexedWords = words.map { word -> Pair(wordCounter++, word) }
         if (indexedWords.isNotEmpty()) {
             segments.add(ParagraphSegment.TextSegment(indexedWords))

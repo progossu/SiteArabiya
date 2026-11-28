@@ -70,7 +70,7 @@ for ref, qpath in QURAN_MAP.items():
         PCM_CACHE[ref] = load_pcm(qpath)
 print(f"PCM Cache ready. Allahu damma duration: {len(PCM_CACHE['H_ALLAH_DAMMA'])/24000.0:.2f}s (Sheikh Muhammad Siddiq Al-Minshawi)")
 
-PUNCT_PATTERN = re.compile(r'[\u060C\u061B\u061F\u06D4.,:;()\[\]{}«»"\'—?!؟\s]')
+PUNCT_PATTERN = re.compile(r'[\u060C\u061B\u061F\u06D4.,:;()\[\]{}«»"\'—\-•…?!؟\s]')
 def clean_arabic_word(text):
     return PUNCT_PATTERN.sub('', text)
 
@@ -252,7 +252,7 @@ async def build_paragraph(u_num, p_data):
                     break
             if matched_pcm is None:
                 for ref_k, path_k in QURAN_MAP.items():
-                    if any(w in ayah_text for w in ['اقْرَأْ', 'سِنَةٌ', 'يَتَوَفَّاكُمْ', 'يَهْجَعُونَ', 'سُبَاتاً', 'الْغَاوُونَ', 'مَا نُزِّلَ', 'يَنْطِقُ', 'مَا آتَاكُمُ', 'مَنْ يُطِعِ', 'تُحِبُّونَ اللَّهَ', 'الْخِيَرَةُ', 'شَجَرَ بَيْنَهُمْ']):
+                    if any(w in ayah_text for w in ['اقْرَأْ', 'سِنَةٌ', 'يَتَوَفَّاكُمْ', 'يَهْجَعُونَ', 'سُبَاتًا', 'الْغَاوُونَ', 'مَا نُزِّلَ', 'يَنْطِقُ', 'مَا آتَاكُمُ', 'مَنْ يُطِعِ', 'تُحِبُّونَ اللَّهَ', 'الْخِيَرَةُ', 'شَجَرَ بَيْنَهُمْ']):
                         if ref_k in PCM_CACHE:
                             matched_pcm = PCM_CACHE[ref_k]
                             break
@@ -310,7 +310,7 @@ async def build_paragraph(u_num, p_data):
 
         for b_idx, (block_type, blk_tokens) in enumerate(blocks):
             if block_type == 'tts':
-                blk_text = " ".join(blk_tokens)
+                blk_text = " ".join(blk_tokens).replace('•', '').strip()
                 has_next = (b_idx < len(blocks) - 1)
                 samples, wb_events = await synth_text_chunk(blk_text, has_next=has_next, token_count=len(blk_tokens))
                 all_pcm_chunks.append(samples)
@@ -335,19 +335,25 @@ async def build_paragraph(u_num, p_data):
                     if wb_idx < len(wb_events):
                         wb = wb_events[wb_idx]
                         wb_idx += 1
+                        s_ms = round(current_time_ms + wb["start"])
+                        e_ms = round(current_time_ms + wb["end"])
+                        if e_ms <= s_ms:
+                            e_ms = s_ms + 80
                         timings.append({
                             "wordIndex": w_idx,
                             "word": tok,
-                            "startMs": round(current_time_ms + wb["start"]),
-                            "endMs": round(current_time_ms + wb["end"])
+                            "startMs": s_ms,
+                            "endMs": e_ms
                         })
                     else:
                         prev_end = timings[-1]["endMs"] if timings else round(current_time_ms)
+                        seg_end = round(current_time_ms + seg_dur_ms)
+                        e_ms = max(prev_end + 120, min(seg_end, prev_end + 300))
                         timings.append({
                             "wordIndex": w_idx,
                             "word": tok,
                             "startMs": prev_end,
-                            "endMs": min(round(current_time_ms + seg_dur_ms), prev_end + 300)
+                            "endMs": e_ms
                         })
                 current_time_ms += seg_dur_ms
 

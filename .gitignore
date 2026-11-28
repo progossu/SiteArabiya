@@ -11,6 +11,7 @@ android_app/app/src/main/assets/audio/
 # Python caches and temporary scripts
 __pycache__/
 *.pyc
+audio/.tts_cache/
 tmp*
 test_*
 anzalahu_*

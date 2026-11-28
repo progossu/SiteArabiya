@@ -20,6 +20,13 @@ with open('template_css.txt', 'r', encoding='utf-8') as f:
 with open('template_js.txt', 'r', encoding='utf-8') as f:
     js_template = f.read()
 
+# Embed complete WORDS_AUDIO_MAP dynamically into JS template
+js_template = js_template.replace('Egyptian Voice ar-EG-ShakirNeural', 'Saudi Literary Voice ar-SA-HamedNeural & Quranic Reciters')
+if '__WORDS_AUDIO_MAP_JSON__' in js_template:
+    js_template = js_template.replace('__WORDS_AUDIO_MAP_JSON__', words_map_json)
+else:
+    js_template = re.sub(r'const WORDS_AUDIO_MAP = \{.*?\};', lambda _m: f'const WORDS_AUDIO_MAP = {words_map_json};', js_template, count=1)
+
 # Add extra CSS for navigation and index portal
 EXTRA_CSS = """
     /* Reverent styling for the Divine Name (when not in karaoke) */
@@ -296,7 +303,7 @@ EXTRA_CSS = """
 css_full = css_content.replace('</style>', EXTRA_CSS + '\n  </style>')
 
 def clean_word(w):
-    return re.sub(r'[\u060C\u061B\u061F\u06D4.,:;»"\'()\[\]{}—«!؟?ـ\s]', '', w).strip()
+    return re.sub(r'[\u060C\u061B\u061F\u06D4.,:;»"\'()\[\]{}—\-•…«!؟?ـ\s]', '', w).strip()
 
 def strip_tashkeel(w):
     if not w:
@@ -464,11 +471,11 @@ def format_paragraph_text_html(p_text, p_id, u_data, u_num=1):
                     else:
                         leading = ''
                         trailing = ''
-                        m_lead = re.match(r'^([\u060C\u061B\u061F\u06D4.,:;»"\'()\[\]{}—«!؟?]+)', word)
+                        m_lead = re.match(r'^([\u060C\u061B\u061F\u06D4.,:;»"\'()\[\]{}—\-•…«!؟?]+)', word)
                         if m_lead:
                             leading = m_lead.group(1)
                             word = word[len(leading):]
-                        m_trail = re.search(r'([\u060C\u061B\u061F\u06D4.,:;»"\'()\[\]{}—«!؟?]+)$', word)
+                        m_trail = re.search(r'([\u060C\u061B\u061F\u06D4.,:;»"\'()\[\]{}—\-•…«!؟?]+)$', word)
                         if m_trail:
                             trailing = m_trail.group(1)
                             word = word[:-len(trailing)]
@@ -519,11 +526,11 @@ def generate_unit_page(u_num):
     
     # Audio elements
     audio_elements = [
-        f'<audio id="audioMaster" src="audio/u{u_num}_full.mp3?v=husary_v3" preload="metadata"></audio>'
+        f'<audio id="audioMaster" src="audio/u{u_num}_full.mp3?v=fusha_v4" preload="metadata"></audio>'
     ]
     for p in u['paragraphs']:
         p_id = p['id']
-        audio_elements.append(f'<audio id="audioPara{p_id}" src="audio/u{u_num}_para_{p_id}.mp3?v=husary_v3" preload="metadata"></audio>')
+        audio_elements.append(f'<audio id="audioPara{p_id}" src="audio/u{u_num}_para_{p_id}.mp3?v=fusha_v4" preload="metadata"></audio>')
     audio_elements_html = '\n  '.join(audio_elements)
     
     # Paragraph cards
@@ -561,20 +568,41 @@ def generate_unit_page(u_num):
         
     paragraphs_section_html = '\n'.join(para_cards_html)
     
-    # Verbs table rows
+    # Helper for clickable verb cell
+    def verb_cell(val, meaning_safe, label):
+        if not val or val == '—':
+            return '<td class="ar-cell" style="color:var(--text-muted);">—</td>'
+        # first part for audio click if slash exists
+        audio_target = re.sub(r'\([^)]*\)', '', val.split('/')[0]).strip()
+        return f'<td class="ar-cell"><span class="ar-word" data-tashkeel="{val}" data-plain="{strip_tashkeel(val)}" data-trans="{meaning_safe} ({label})" onclick="selectWord(this, \'{audio_target}\', \'{meaning_safe} ({label})\')">{val}</span></td>'
+
+    # Verbs table rows (full morphological paradigm)
     verbs_rows = []
     for v in u.get('verbs', []):
-        m_ar = v.get('masdar', '')
-        pr_ar = v.get('present', '')
         pa_ar = v.get('past', '')
+        pr_ar = v.get('present', '')
+        imp_ar = v.get('imperative', '—')
+        m_ar = v.get('masdar', '')
+        ap_ar = v.get('active_participle', '—')
+        pp_ar = v.get('passive_participle', '—')
+        part_combo = f"{ap_ar} / {pp_ar}" if pp_ar and pp_ar != '—' else ap_ar
+        root_str = v.get('root', '')
+        form_str = v.get('form', '')
+        form_badge = f"{form_str}<br><span style='font-size:0.72rem; color:var(--text-muted);'>{root_str}</span>" if root_str else form_str
         v_meaning = v.get('meaning', '').replace('"', '&quot;').replace("'", "&#39;")
+        ap_audio = re.sub(r'\([^)]*\)', '', ap_ar.split('/')[0]).strip() if ap_ar and ap_ar != '—' else ''
+        pp_audio = re.sub(r'\([^)]*\)', '', pp_ar.split('/')[0]).strip() if pp_ar and pp_ar != '—' else ''
+        ap_html = f'<span class="ar-word" data-tashkeel="{ap_ar}" data-plain="{strip_tashkeel(ap_ar)}" data-trans="{v_meaning} (действ. прич.)" onclick="selectWord(this, \'{ap_audio}\', \'{v_meaning} (действ. прич.)\')">{ap_ar}</span>' if ap_ar and ap_ar != '—' else '—'
+        pp_html = f'<br><span class="ar-word" style="font-size:1.1rem; color:var(--text-muted);" data-tashkeel="{pp_ar}" data-plain="{strip_tashkeel(pp_ar)}" data-trans="{v_meaning} (страд. прич.)" onclick="selectWord(this, \'{pp_audio}\', \'{v_meaning} (страд. прич.)\')">{pp_ar}</span>' if pp_ar and pp_ar != '—' else ''
         verbs_rows.append(f'''
               <tr>
                 <td class="ru-cell">{v.get('meaning', '')}</td>
-                <td class="ar-cell"><span class="ar-word" data-tashkeel="{m_ar}" data-plain="{strip_tashkeel(m_ar)}" data-trans="{v_meaning} (масдар)" onclick="selectWord(this, \'{m_ar}\', \'{v_meaning} (масдар)\')">{m_ar}</span></td>
-                <td class="ar-cell"><span class="ar-word" data-tashkeel="{pr_ar}" data-plain="{strip_tashkeel(pr_ar)}" data-trans="{v_meaning} (наст.)" onclick="selectWord(this, \'{pr_ar}\', \'{v_meaning} (наст.)\')">{pr_ar}</span></td>
-                <td class="ar-cell"><span class="ar-word" data-tashkeel="{pa_ar}" data-plain="{strip_tashkeel(pa_ar)}" data-trans="{v_meaning} (прош.)" onclick="selectWord(this, \'{pa_ar}\', \'{v_meaning} (прош.)\')">{pa_ar}</span></td>
-                <td><span class="badge-form">{v.get('form', '')}</span></td>
+                <td class="ar-cell">{ap_html}{pp_html}</td>
+                {verb_cell(m_ar, v_meaning, 'масдар')}
+                {verb_cell(imp_ar, v_meaning, 'повелит.')}
+                {verb_cell(pr_ar, v_meaning, 'наст.')}
+                {verb_cell(pa_ar, v_meaning, 'прош.')}
+                <td><span class="badge-form">{form_badge}</span></td>
                 <td style="text-align:center;"><button class="speak-btn" onclick="playWordAudio('{pa_ar}')">🔊</button></td>
               </tr>''')
     verbs_rows_html = ''.join(verbs_rows)
@@ -613,7 +641,34 @@ def generate_unit_page(u_num):
                 <td style="text-align:center;"><button class="speak-btn" onclick="playWordAudio('{clean_word(w_ar)}')">🔊</button></td>
               </tr>''')
     vocab_rows_html = ''.join(vocab_rows)
-    vocab_rows_html = ''.join(vocab_rows)
+
+    # Grammar & Morphology blocks
+    grammar_blocks_html = '\n'.join(u.get('grammar_blocks', []))
+    grammar_section_html = f'''
+    <!-- Grammar & Morphology Section -->
+    <div class="card" id="sec-grammar" style="margin-bottom: 2rem;">
+      <div class="card-header">
+        <div class="card-title">
+          <span>📐 Грамматика, морфология и орфография урока</span>
+        </div>
+        <div class="card-title-ar">الْقَوَاعِدُ النَّحْوِيَّةُ وَالصَّرْفُ وَالْإِمْلَاءُ</div>
+      </div>
+      {grammar_blocks_html}
+    </div>''' if grammar_blocks_html else ''
+
+    # Detailed Irab blocks
+    irab_blocks_html = '\n'.join(u.get('irab_blocks', []))
+    irab_section_html = f'''
+    <!-- Detailed Syntactic Analysis (I'rab) Section -->
+    <div class="card" id="sec-irab" style="margin-bottom: 4rem;">
+      <div class="card-header">
+        <div class="card-title">
+          <span>⚖️ Углубленный синтаксический и морфологический разбор (И'раб)</span>
+        </div>
+        <div class="card-title-ar">الْإِعْرَابُ التَّفْصِيلِيُّ وَالتَّحْلِيلُ الصَّرْفِيُّ</div>
+      </div>
+      {irab_blocks_html}
+    </div>''' if irab_blocks_html else ''
     
     # Assemble full page HTML
     page_html = f'''<!DOCTYPE html>
@@ -719,35 +774,47 @@ def generate_unit_page(u_num):
 
   <!-- Main Container -->
   <div class="container">
+
+    <!-- Quick Section Navigation -->
+    <div class="unit-quick-nav">
+      <a href="#sec-texts" class="quick-pill">📖 Тексты</a>
+      <a href="#sec-verbs" class="quick-pill">⚡ Глаголы ({len(u.get('verbs', []))})</a>
+      <a href="#sec-colloc" class="quick-pill">💎 Выражения ({len(u.get('collocations', []))})</a>
+      <a href="#sec-vocab" class="quick-pill">📚 Словарь ({len(u.get('vocabulary', []))})</a>
+      <a href="#sec-grammar" class="quick-pill">📐 Грамматика и орфография</a>
+      <a href="#sec-irab" class="quick-pill">⚖️ Синтаксический разбор (И'раб)</a>
+    </div>
     
     <!-- Paragraphs Section -->
-    <div style="margin-bottom: 2.5rem;">
+    <div id="sec-texts" style="margin-bottom: 2.5rem;">
       {paragraphs_section_html}
     </div>
 
     <!-- Verbs Section -->
-    <div class="card" style="margin-bottom: 2rem;">
+    <div class="card" id="sec-verbs" style="margin-bottom: 2rem;">
       <div class="card-header">
         <div class="card-title">
-          <span>⚡ Таблица глаголов текста в основных формах</span>
+          <span>⚡ Таблица глаголов во всех формах (прошедшее, настоящее, повелительное, масдар, причастия)</span>
         </div>
-        <div class="card-title-ar">جَدْوَلُ الْأَفْعَالِ</div>
+        <div class="card-title-ar">تَصْرِيفُ الْأَفْعَالِ</div>
       </div>
 
       <div class="filter-box">
-        <input type="text" id="verbSearch" class="search-input" placeholder="🔍 Поиск глагола (по-русски или по-арабски)..." onkeyup="filterVerbs()">
+        <input type="text" id="verbSearch" class="search-input" placeholder="🔍 Поиск глагола (по-русски, по корню или по-арабски)..." onkeyup="filterVerbs()">
       </div>
 
       <div class="table-container">
         <table id="verbsTable">
           <thead>
             <tr>
-              <th style="width: 25%;">Значение (Русский)</th>
-              <th style="width: 17%;">الْمَصْدَرُ (Масдар)</th>
-              <th style="width: 17%;">الْمُضَارِعُ (Наст.-буд.)</th>
-              <th style="width: 17%;">الْمَاضِي (Прошедшее)</th>
-              <th style="width: 14%;">Порода</th>
-              <th style="width: 10%; text-align:center;">Озвучка</th>
+              <th style="width: 22%;">Значение (Русский)</th>
+              <th style="width: 15%;">اسْمُ الْفَاعِلِ / الْمَفْعُولِ (Причастия)</th>
+              <th style="width: 12%;">الْمَصْدَرُ (Масдар)</th>
+              <th style="width: 11%;">الْأَمْرُ (Повелит.)</th>
+              <th style="width: 12%;">الْمُضَارِعُ (Наст.)</th>
+              <th style="width: 12%;">الْمَاضِي (Прош.)</th>
+              <th style="width: 10%;">Порода / Корень</th>
+              <th style="width: 6%; text-align:center;">🔊</th>
             </tr>
           </thead>
           <tbody>
@@ -758,7 +825,7 @@ def generate_unit_page(u_num):
     </div>
 
     <!-- Collocations Section -->
-    <div class="card" style="margin-bottom: 2rem;">
+    <div class="card" id="sec-colloc" style="margin-bottom: 2rem;">
       <div class="card-header">
         <div class="card-title">
           <span>💎 Трудные обороты, идиомы и устойчивые выражения</span>
@@ -772,7 +839,7 @@ def generate_unit_page(u_num):
     </div>
 
     <!-- Vocabulary Section -->
-    <div class="card" style="margin-bottom: 4rem;">
+    <div class="card" id="sec-vocab" style="margin-bottom: 2rem;">
       <div class="card-header">
         <div class="card-title">
           <span>📚 Словарь урока: единственное и множественное число</span>
@@ -801,6 +868,9 @@ def generate_unit_page(u_num):
         </table>
       </div>
     </div>
+
+    {grammar_section_html}
+    {irab_section_html}
 
   </div>
 
@@ -850,7 +920,8 @@ def generate_index_page():
             
             <div class="unit-card-features">
               <span class="unit-feature-pill">📖 {len(u['paragraphs'])} тематических текстов</span>
-              <span class="unit-feature-pill">⚡ {len(u['verbs'])} глаголов с породами</span>
+              <span class="unit-feature-pill">⚡ {len(u['verbs'])} глаголов (с الأمر и причастиями)</span>
+              <span class="unit-feature-pill">📐 Грамматика, морфология и и'раб</span>
               <span class="unit-feature-pill">💎 {len(u['collocations'])} идиом</span>
               <span class="unit-feature-pill">📚 {len(u['vocabulary'])} словарных статей</span>
               <span class="unit-feature-pill">🎵 Аудио Хамид & аль-Хусари</span>
@@ -858,7 +929,7 @@ def generate_index_page():
           </div>
 
           <div class="unit-card-actions">
-            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u{u_num}_full.mp3?v=husary_v3', this)" title="Слушать превью урока">▶ Аудио</button>
+            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u{u_num}_full.mp3?v=fusha_v4', this)" title="Слушать превью урока">▶ Аудио</button>
             <a href="unit{u_num}.html" class="btn-open-unit">
               <span>Изучать главу</span>
               <span>→</span>
@@ -927,9 +998,10 @@ def generate_index_page():
     <!-- Stats Row -->
     <div class="stats-row">
       <div class="stat-badge">📖 8 Полных учебных глав</div>
-      <div class="stat-badge">🎙️ 48 Озвученных тем и абзацев</div>
-      <div class="stat-badge">⚡ 120+ Глаголов с породами и масдарами</div>
-      <div class="stat-badge">🔊 1000+ Озвученных слов и терминов</div>
+      <div class="stat-badge">🎙️ 54 Озвученных текста и абзаца</div>
+      <div class="stat-badge">⚡ 170+ Глаголов (ماضٍ، مضارع، أمر، مصدر، اسم فاعل/مفعول)</div>
+      <div class="stat-badge">📐 Полный курс грамматики, орфографии и и'раба</div>
+      <div class="stat-badge">🔊 3200+ Озвученных слов в студии</div>
       <div class="stat-badge">✨ 100% Академический чистый фусха</div>
     </div>
   </div>

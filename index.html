@@ -873,6 +873,220 @@
       color: var(--accent-light);
     }
 
+    /* Grammar, Morphology, Spelling & I'rab Sections */
+    .unit-quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin: 0 0 1.75rem;
+    }
+    .quick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 9999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+    }
+    .quick-pill:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .grammar-card, .rule-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.35rem;
+    }
+    .grammar-card-title, .rule-box h3 {
+      font-family: var(--arabic-font);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed var(--border);
+    }
+    [data-theme="dark"] .grammar-card-title,
+    [data-theme="dark"] .rule-box h3 {
+      color: var(--accent-light);
+    }
+    .rule-box .arabic-text {
+      font-family: var(--arabic-font);
+      direction: rtl;
+      text-align: right;
+      font-size: 1.3rem !important;
+      line-height: 2.0;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+    .rule-box ol, .rule-box ul, .grammar-card ol, .grammar-card ul {
+      padding-right: 1.5rem;
+      padding-left: 1.5rem;
+      margin: 0.5rem 0;
+    }
+    .rule-box li, .grammar-card li {
+      margin-bottom: 0.65rem;
+      font-family: var(--arabic-font);
+      font-size: 1.15rem;
+      line-height: 1.95;
+    }
+    .theory-body {
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.75;
+    }
+    .theory-highlight, .ru-translation {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.85rem 1.15rem;
+      margin-top: 0.85rem;
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .grammar-card code, .rule-box code, .irab-card code, .irab-box code {
+      font-family: var(--arabic-font);
+      font-size: 1.15em;
+      background: rgba(201, 151, 56, 0.16);
+      padding: 0.05rem 0.35rem;
+      border-radius: 4px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    [data-theme="dark"] .grammar-card code,
+    [data-theme="dark"] .rule-box code,
+    [data-theme="dark"] .irab-card code,
+    [data-theme="dark"] .irab-box code {
+      color: var(--accent-light);
+    }
+    .data-table th, .grammar-card table th, .irab-box table th {
+      font-size: 0.9rem;
+      padding: 0.65rem 0.8rem;
+    }
+    .td-ar, .grammar-card td.ar, .irab-box td.ar {
+      font-family: var(--arabic-font);
+      font-size: 1.25rem;
+      direction: rtl;
+      text-align: right;
+      line-height: 1.85;
+    }
+    .td-ru {
+      direction: ltr;
+      text-align: left;
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+
+    /* Detailed I'rab Cards */
+    .irab-card, .irab-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .irab-target, .irab-phrase-ar {
+      font-family: var(--quran-font);
+      font-size: 1.55rem;
+      color: var(--quran-gold);
+      direction: rtl;
+      text-align: center;
+      padding: 0.85rem 1rem;
+      background: var(--quran-inline-bg);
+      border: 1px solid var(--quran-inline-border);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      line-height: 2.1;
+    }
+    .irab-phrase-ru {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      text-align: center;
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    .irab-row {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .irab-row:last-child {
+      border-bottom: none;
+    }
+    .irab-word {
+      font-family: var(--arabic-font);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      direction: rtl;
+    }
+    [data-theme="dark"] .irab-word {
+      color: var(--accent-light);
+    }
+    .irab-desc-ar {
+      font-family: var(--arabic-font);
+      font-size: 1.15rem;
+      direction: rtl;
+      color: var(--text);
+      line-height: 1.85;
+    }
+    .irab-desc-ru {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .badge-tag, .tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: var(--arabic-font);
+    }
+    .badge-marfoo, .tag-fail, .tag-naib {
+      background: rgba(16, 185, 129, 0.15);
+      color: #065f46;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .badge-mansoob, .tag-khabar {
+      background: rgba(245, 158, 11, 0.16);
+      color: #92400e;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .badge-majroor, .tag-mudaf {
+      background: rgba(59, 130, 246, 0.14);
+      color: #1e40af;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+    .badge-majzoom {
+      background: rgba(168, 85, 247, 0.15);
+      color: #6b21a8;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+    }
+    [data-theme="dark"] .badge-marfoo, [data-theme="dark"] .tag-fail, [data-theme="dark"] .tag-naib { color: #6ee7b7; }
+    [data-theme="dark"] .badge-mansoob, [data-theme="dark"] .tag-khabar { color: #fcd34d; }
+    [data-theme="dark"] .badge-majroor, [data-theme="dark"] .tag-mudaf { color: #93c5fd; }
+    [data-theme="dark"] .badge-majzoom { color: #d8b4fe; }
+
     /* Responsive */
     @media (max-width: 768px) {
       header h1 { font-size: 1.8rem; }
@@ -1191,9 +1405,10 @@
     <!-- Stats Row -->
     <div class="stats-row">
       <div class="stat-badge">📖 8 Полных учебных глав</div>
-      <div class="stat-badge">🎙️ 48 Озвученных тем и абзацев</div>
-      <div class="stat-badge">⚡ 120+ Глаголов с породами и масдарами</div>
-      <div class="stat-badge">🔊 1000+ Озвученных слов и терминов</div>
+      <div class="stat-badge">🎙️ 54 Озвученных текста и абзаца</div>
+      <div class="stat-badge">⚡ 170+ Глаголов (ماضٍ، مضارع، أمر، مصدر، اسم فاعل/مفعول)</div>
+      <div class="stat-badge">📐 Полный курс грамматики, орфографии и и'раба</div>
+      <div class="stat-badge">🔊 3200+ Озвученных слов в студии</div>
       <div class="stat-badge">✨ 100% Академический чистый фусха</div>
     </div>
   </div>
@@ -1214,7 +1429,8 @@
             
             <div class="unit-card-features">
               <span class="unit-feature-pill">📖 6 тематических текстов</span>
-              <span class="unit-feature-pill">⚡ 30 глаголов с породами</span>
+              <span class="unit-feature-pill">⚡ 30 глаголов (с الأمر и причастиями)</span>
+              <span class="unit-feature-pill">📐 Грамматика, морфология и и'раб</span>
               <span class="unit-feature-pill">💎 9 идиом</span>
               <span class="unit-feature-pill">📚 25 словарных статей</span>
               <span class="unit-feature-pill">🎵 Аудио Хамид & аль-Хусари</span>
@@ -1222,7 +1438,7 @@
           </div>
 
           <div class="unit-card-actions">
-            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u1_full.mp3?v=husary_v3', this)" title="Слушать превью урока">▶ Аудио</button>
+            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u1_full.mp3?v=fusha_v4', this)" title="Слушать превью урока">▶ Аудио</button>
             <a href="unit1.html" class="btn-open-unit">
               <span>Изучать главу</span>
               <span>→</span>
@@ -1242,7 +1458,8 @@
             
             <div class="unit-card-features">
               <span class="unit-feature-pill">📖 7 тематических текстов</span>
-              <span class="unit-feature-pill">⚡ 14 глаголов с породами</span>
+              <span class="unit-feature-pill">⚡ 22 глаголов (с الأمر и причастиями)</span>
+              <span class="unit-feature-pill">📐 Грамматика, морфология и и'раб</span>
               <span class="unit-feature-pill">💎 9 идиом</span>
               <span class="unit-feature-pill">📚 13 словарных статей</span>
               <span class="unit-feature-pill">🎵 Аудио Хамид & аль-Хусари</span>
@@ -1250,7 +1467,7 @@
           </div>
 
           <div class="unit-card-actions">
-            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u2_full.mp3?v=husary_v3', this)" title="Слушать превью урока">▶ Аудио</button>
+            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u2_full.mp3?v=fusha_v4', this)" title="Слушать превью урока">▶ Аудио</button>
             <a href="unit2.html" class="btn-open-unit">
               <span>Изучать главу</span>
               <span>→</span>
@@ -1270,7 +1487,8 @@
             
             <div class="unit-card-features">
               <span class="unit-feature-pill">📖 6 тематических текстов</span>
-              <span class="unit-feature-pill">⚡ 14 глаголов с породами</span>
+              <span class="unit-feature-pill">⚡ 22 глаголов (с الأمر и причастиями)</span>
+              <span class="unit-feature-pill">📐 Грамматика, морфология и и'раб</span>
               <span class="unit-feature-pill">💎 8 идиом</span>
               <span class="unit-feature-pill">📚 12 словарных статей</span>
               <span class="unit-feature-pill">🎵 Аудио Хамид & аль-Хусари</span>
@@ -1278,7 +1496,7 @@
           </div>
 
           <div class="unit-card-actions">
-            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u3_full.mp3?v=husary_v3', this)" title="Слушать превью урока">▶ Аудио</button>
+            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u3_full.mp3?v=fusha_v4', this)" title="Слушать превью урока">▶ Аудио</button>
             <a href="unit3.html" class="btn-open-unit">
               <span>Изучать главу</span>
               <span>→</span>
@@ -1298,7 +1516,8 @@
             
             <div class="unit-card-features">
               <span class="unit-feature-pill">📖 7 тематических текстов</span>
-              <span class="unit-feature-pill">⚡ 14 глаголов с породами</span>
+              <span class="unit-feature-pill">⚡ 22 глаголов (с الأمر и причастиями)</span>
+              <span class="unit-feature-pill">📐 Грамматика, морфология и и'раб</span>
               <span class="unit-feature-pill">💎 7 идиом</span>
               <span class="unit-feature-pill">📚 12 словарных статей</span>
               <span class="unit-feature-pill">🎵 Аудио Хамид & аль-Хусари</span>
@@ -1306,7 +1525,7 @@
           </div>
 
           <div class="unit-card-actions">
-            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u4_full.mp3?v=husary_v3', this)" title="Слушать превью урока">▶ Аудио</button>
+            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u4_full.mp3?v=fusha_v4', this)" title="Слушать превью урока">▶ Аудио</button>
             <a href="unit4.html" class="btn-open-unit">
               <span>Изучать главу</span>
               <span>→</span>
@@ -1326,7 +1545,8 @@
             
             <div class="unit-card-features">
               <span class="unit-feature-pill">📖 7 тематических текстов</span>
-              <span class="unit-feature-pill">⚡ 14 глаголов с породами</span>
+              <span class="unit-feature-pill">⚡ 22 глаголов (с الأمر и причастиями)</span>
+              <span class="unit-feature-pill">📐 Грамматика, морфология и и'раб</span>
               <span class="unit-feature-pill">💎 7 идиом</span>
               <span class="unit-feature-pill">📚 11 словарных статей</span>
               <span class="unit-feature-pill">🎵 Аудио Хамид & аль-Хусари</span>
@@ -1334,7 +1554,7 @@
           </div>
 
           <div class="unit-card-actions">
-            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u5_full.mp3?v=husary_v3', this)" title="Слушать превью урока">▶ Аудио</button>
+            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u5_full.mp3?v=fusha_v4', this)" title="Слушать превью урока">▶ Аудио</button>
             <a href="unit5.html" class="btn-open-unit">
               <span>Изучать главу</span>
               <span>→</span>
@@ -1354,7 +1574,8 @@
             
             <div class="unit-card-features">
               <span class="unit-feature-pill">📖 6 тематических текстов</span>
-              <span class="unit-feature-pill">⚡ 13 глаголов с породами</span>
+              <span class="unit-feature-pill">⚡ 22 глаголов (с الأمر и причастиями)</span>
+              <span class="unit-feature-pill">📐 Грамматика, морфология и и'раб</span>
               <span class="unit-feature-pill">💎 7 идиом</span>
               <span class="unit-feature-pill">📚 8 словарных статей</span>
               <span class="unit-feature-pill">🎵 Аудио Хамид & аль-Хусари</span>
@@ -1362,7 +1583,7 @@
           </div>
 
           <div class="unit-card-actions">
-            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u6_full.mp3?v=husary_v3', this)" title="Слушать превью урока">▶ Аудио</button>
+            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u6_full.mp3?v=fusha_v4', this)" title="Слушать превью урока">▶ Аудио</button>
             <a href="unit6.html" class="btn-open-unit">
               <span>Изучать главу</span>
               <span>→</span>
@@ -1382,7 +1603,8 @@
             
             <div class="unit-card-features">
               <span class="unit-feature-pill">📖 7 тематических текстов</span>
-              <span class="unit-feature-pill">⚡ 13 глаголов с породами</span>
+              <span class="unit-feature-pill">⚡ 22 глаголов (с الأمر и причастиями)</span>
+              <span class="unit-feature-pill">📐 Грамматика, морфология и и'раб</span>
               <span class="unit-feature-pill">💎 7 идиом</span>
               <span class="unit-feature-pill">📚 10 словарных статей</span>
               <span class="unit-feature-pill">🎵 Аудио Хамид & аль-Хусари</span>
@@ -1390,7 +1612,7 @@
           </div>
 
           <div class="unit-card-actions">
-            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u7_full.mp3?v=husary_v3', this)" title="Слушать превью урока">▶ Аудио</button>
+            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u7_full.mp3?v=fusha_v4', this)" title="Слушать превью урока">▶ Аудио</button>
             <a href="unit7.html" class="btn-open-unit">
               <span>Изучать главу</span>
               <span>→</span>
@@ -1410,7 +1632,8 @@
             
             <div class="unit-card-features">
               <span class="unit-feature-pill">📖 8 тематических текстов</span>
-              <span class="unit-feature-pill">⚡ 12 глаголов с породами</span>
+              <span class="unit-feature-pill">⚡ 19 глаголов (с الأمر и причастиями)</span>
+              <span class="unit-feature-pill">📐 Грамматика, морфология и и'раб</span>
               <span class="unit-feature-pill">💎 7 идиом</span>
               <span class="unit-feature-pill">📚 12 словарных статей</span>
               <span class="unit-feature-pill">🎵 Аудио Хамид & аль-Хусари</span>
@@ -1418,7 +1641,7 @@
           </div>
 
           <div class="unit-card-actions">
-            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u8_full.mp3?v=husary_v3', this)" title="Слушать превью урока">▶ Аудио</button>
+            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u8_full.mp3?v=fusha_v4', this)" title="Слушать превью урока">▶ Аудио</button>
             <a href="unit8.html" class="btn-open-unit">
               <span>Изучать главу</span>
               <span>→</span>
