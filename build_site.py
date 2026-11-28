@@ -526,11 +526,11 @@ def generate_unit_page(u_num):
     
     # Audio elements
     audio_elements = [
-        f'<audio id="audioMaster" src="audio/u{u_num}_full.mp3?v=fusha_v4" preload="metadata"></audio>'
+        f'<audio id="audioMaster" src="audio/u{u_num}_full.mp3?v=fusha_v5" preload="metadata"></audio>'
     ]
     for p in u['paragraphs']:
         p_id = p['id']
-        audio_elements.append(f'<audio id="audioPara{p_id}" src="audio/u{u_num}_para_{p_id}.mp3?v=fusha_v4" preload="metadata"></audio>')
+        audio_elements.append(f'<audio id="audioPara{p_id}" src="audio/u{u_num}_para_{p_id}.mp3?v=fusha_v5" preload="metadata"></audio>')
     audio_elements_html = '\n  '.join(audio_elements)
     
     # Paragraph cards
@@ -733,7 +733,7 @@ def generate_unit_page(u_num):
       <button class="play-master-btn" id="masterPlayBtn" onclick="toggleMasterAudio()" title="Воспроизвести всю главу">▶</button>
       <div class="player-info">
         <span class="player-title">Аудиозапись всего урока (Полный текст главы {u_num})</span>
-        <span class="player-subtitle">Академический диктор (Хамид) • Имя Аллаха: шейх Мухаммад Сиддик аль-Миншави • Аяты: шейх аль-Хусари • Студийный саляват</span>
+        <span class="player-subtitle">Академический диктор (Хамид, с таджвидом имени Аллаха) • Аяты: шейх аль-Хусари • Студийный саляват</span>
       </div>
     </div>
 
@@ -929,7 +929,7 @@ def generate_index_page():
           </div>
 
           <div class="unit-card-actions">
-            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u{u_num}_full.mp3?v=fusha_v4', this)" title="Слушать превью урока">▶ Аудио</button>
+            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u{u_num}_full.mp3?v=fusha_v5', this)" title="Слушать превью урока">▶ Аудио</button>
             <a href="unit{u_num}.html" class="btn-open-unit">
               <span>Изучать главу</span>
               <span>→</span>
@@ -991,7 +991,7 @@ def generate_index_page():
     <div class="subhead">Интерактивный учебный курс • Полное оглавление (Главы 1–8)</div>
     <p class="desc">
       Инновационный интерактивный портал для углубленного изучения арабского языка: полный текст всех глав с огласовками, 
-      профессиональное саудовское озвучивание диктором Хамидом, чтение имени Аллаха шейхом Мухаммадом Сиддиком аль-Миншави, чтение коранических аятов шейхом Махмудом Халилем аль-Хусари, 
+      профессиональное саудовское озвучивание диктором Хамидом (включая произнесение имени Аллаха по правилам тафхима и таркика), чтение коранических аятов шейхом Махмудом Халилем аль-Хусари, 
       аутентичные студийные салаваты Пророку ﷺ, пословный интерактивный перевод по наведению и таблицы форм глаголов.
     </p>
 

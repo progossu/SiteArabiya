@@ -519,8 +519,15 @@ fun UnitDetailScreen(
                             matchedVerbForDialog = verbMatch
                             vocalizedWordForDialog = rawWord
 
-                            // Play word audio
-                            audioPlayerManager.playWord(cleaned)
+                            val prevWord = segments.asSequence()
+                                .filterIsInstance<ParagraphSegment.TextSegment>()
+                                .firstOrNull { seg -> seg.words.any { it.first == wordIdx } }
+                                ?.words
+                                ?.firstOrNull { it.first == wordIdx - 1 }
+                                ?.second
+
+                            // Play word audio with Tajwid context
+                            audioPlayerManager.playWord(cleaned, prevWord)
                         },
                         onPlayParagraph = {
                             audioPlayerManager.toggleParagraph(unitNum, paragraph.id, wordCount)

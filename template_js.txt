@@ -4,10 +4,33 @@
 
     let wordAudioPlayer = null;
     let currentSelectedWord = "الْقُرْآنُ";
+    let currentSelectedEl = null;
 
     function cleanWordLookup(text) {
       if (!text) return '';
       return text.replace(/[\u060C\u061B\u061F\u06D4.,:;()[\]{}«»"'—\-•…!؟?،ـ]/g, '').trim();
+    }
+
+    function isAllahPrecededByKasra(el) {
+      if (!el || typeof el.closest !== 'function') return false;
+      const container = el.closest('.arabic-article');
+      if (!container) return false;
+      const words = Array.from(container.querySelectorAll('.ar-word'));
+      const idx = words.indexOf(el);
+      if (idx <= 0) return false;
+      const prevEl = words[idx - 1];
+      let sib = prevEl.nextSibling;
+      while (sib && sib !== el) {
+        if (sib.nodeType === 1) {
+          if (sib.tagName === 'BR' || sib.classList.contains('quran-inline')) return false;
+        } else if (sib.nodeType === 3) {
+          if (/[\u060C\u061B\u061F\u06D4.,:;!؟…«﴾—\-]/.test(sib.textContent || '')) return false;
+        }
+        sib = sib.nextSibling;
+      }
+      const prevRaw = prevEl.getAttribute('data-tashkeel') || prevEl.textContent || '';
+      const prevClean = cleanWordLookup(prevRaw);
+      return prevClean.endsWith('\u0650') || ['فِي', 'الَّذِي', 'الَّتِي', 'بَنِي', 'أَبِي'].includes(prevClean);
     }
 
     function selectWord(el, rawWord, trans) {
@@ -19,13 +42,14 @@
       if (inspAr) inspAr.textContent = fullVocalized;
       if (inspRu) inspRu.textContent = trans || (el ? el.getAttribute('data-trans') : '') || '—';
       currentSelectedWord = clean || rawWord;
+      currentSelectedEl = el || null;
 
       if (inspBar) inspBar.style.transform = 'translateY(0)';
 
-      playWordAudio(rawWord);
+      playWordAudio(rawWord, el);
     }
 
-    function playWordAudio(rawWord) {
+    function playWordAudio(rawWord, el) {
       if (!rawWord) return;
       const word = rawWord.trim();
       const cleaned = cleanWordLookup(word);
@@ -42,16 +66,15 @@
       } else if (word.includes('عَنْهُ') && (word.includes('رَضِيَ') || word.includes('رضي'))) {
         file = 'radiyallahu_anhu.mp3';
       }
-      // 3. Direct check for Allah (recited by Sheikh Mahmoud Khalil Al-Husary)
+      // 3. Direct check for Name of Allah (ar-SA-HamedNeural with Tajwid Tafkhim/Tarqiq rules)
       else if (cleaned.replace(/[\u064B-\u065F\u0670\u0671]/g, '').replace(/[ٱإأآ]/g, 'ا') === 'الله') {
-        if (cleaned.includes('ِ') || word.includes('ِ') || word.includes('هِ')) {
-          file = 'h_allah_kasra.mp3';
-        } else if (cleaned.includes('ُ') || word.includes('ُ') || word.includes('هُ')) {
-          file = 'h_allah_damma.mp3';
-        } else if (cleaned.endsWith('َ') || word.includes('هَ')) {
-          file = 'h_allah_fatha.mp3';
+        const precededByKasra = isAllahPrecededByKasra(el);
+        if (cleaned.includes('\u0650') || word.includes('هِ')) {
+          file = precededByKasra ? 'hamed_allah_i_tarqiq.mp3' : 'hamed_allah_i_tafkhim.mp3';
+        } else if (cleaned.endsWith('\u064E') || word.includes('هَ')) {
+          file = precededByKasra ? 'hamed_allah_a_tarqiq.mp3' : 'hamed_allah_a_tafkhim.mp3';
         } else {
-          file = 'h_allah_damma.mp3';
+          file = 'hamed_allah_u_tafkhim.mp3';
         }
       }
       // 4. General dictionary lookup
@@ -63,9 +86,9 @@
         if (wordAudioPlayer) {
           wordAudioPlayer.pause();
         }
-        wordAudioPlayer = new Audio('audio/words/' + file);
+        wordAudioPlayer = new Audio('audio/words/' + file + '?v=fusha_v5');
         wordAudioPlayer.play().catch(e => {
-          wordAudioPlayer = new Audio('audio/' + file);
+          wordAudioPlayer = new Audio('audio/' + file + '?v=fusha_v5');
           wordAudioPlayer.play().catch(err => console.log('Audio error:', err));
         });
       } else {
@@ -81,7 +104,7 @@
     }
 
     function speakCurrentWord() {
-      playWordAudio(currentSelectedWord);
+      playWordAudio(currentSelectedWord, currentSelectedEl);
     }
 
     // Quran Ayah Reciter Audio Logic (Sheikh Mahmoud Khalil Al-Husary)

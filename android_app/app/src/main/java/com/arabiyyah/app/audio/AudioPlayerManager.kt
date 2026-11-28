@@ -599,12 +599,12 @@ class AudioPlayerManager(context: Context) {
      * 2. Dictionary lookup in [wordsMap].
      * 3. Built-in Android TextToSpeech (Arabic) fallback.
      */
-    fun playWord(rawWord: String, onCompletion: (() -> Unit)? = null) {
+    fun playWord(rawWord: String, prevWord: String? = null, onCompletion: (() -> Unit)? = null) {
         val word = rawWord.trim()
         val cleaned = cleanWordLookup(word)
         _currentWord.value = word
 
-        val audioFileName = resolveWordAudioFile(word, cleaned)
+        val audioFileName = resolveWordAudioFile(word, cleaned, prevWord)
 
         if (audioFileName != null) {
             playWordFile(audioFileName, onCompletion)
@@ -631,7 +631,17 @@ class AudioPlayerManager(context: Context) {
         _currentWord.value = null
     }
 
-    private fun resolveWordAudioFile(word: String, cleaned: String): String? {
+    private fun isPrecededByKasra(prevWord: String?): Boolean {
+        if (prevWord.isNullOrBlank()) return false
+        val trimmed = prevWord.trim()
+        if (Regex("[\\u060C\\u061B\\u061F\\u06D4.,:;!؟…«﴾—\\-]$").containsMatchIn(trimmed)) {
+            return false
+        }
+        val prevClean = cleanWordLookup(trimmed)
+        return prevClean.endsWith("\u0650") || prevClean in setOf("فِي", "الَّذِي", "الَّتِي", "بَنِي", "أَبِي")
+    }
+
+    private fun resolveWordAudioFile(word: String, cleaned: String, prevWord: String? = null): String? {
         // 1. Direct check for Salawat
         if (word == "ﷺ" || cleaned == "ﷺ" || word.contains("ﷺ") ||
             word.contains("صَلَّى") || cleaned.contains("صلى")
@@ -639,15 +649,18 @@ class AudioPlayerManager(context: Context) {
             return "salawat_human.mp3"
         }
 
-        // 2. Direct check for Allah with specific vowels (preferring Sheikh Husary's files)
-        if (word.contains("اللَّهِ") || word.contains("اللهِ")) {
-            return if (wordsMap.containsKey("اللهِ")) wordsMap["اللهِ"] else "h_allah_kasra.mp3"
-        }
-        if (word.contains("اللَّهَ") || word.contains("اللهَ")) {
-            return if (wordsMap.containsKey("اللهَ")) wordsMap["اللهَ"] else "h_allah_fatha.mp3"
-        }
-        if (word == "اللهُ" || word == "اللَّهُ" || word == "الله" || cleaned == "الله") {
-            return if (wordsMap.containsKey("اللهُ")) wordsMap["اللهُ"] else "h_allah_damma.mp3"
+        // 2. Direct check for Name of Allah (ar-SA-HamedNeural with Tajwid Tafkhim/Tarqiq rules)
+        val normAllah = cleaned.replace(Regex("[\\u064B-\\u065F\\u0670\\u0671]"), "")
+            .replace("ٱ", "ا").replace("إ", "ا").replace("أ", "ا").replace("آ", "ا")
+        if (normAllah == "الله") {
+            val tarqiq = isPrecededByKasra(prevWord)
+            if (cleaned.contains("\u0650") || word.contains("هِ")) {
+                return if (tarqiq) "hamed_allah_i_tarqiq.mp3" else "hamed_allah_i_tafkhim.mp3"
+            }
+            if (cleaned.endsWith("\u064E") || word.contains("هَ")) {
+                return if (tarqiq) "hamed_allah_a_tarqiq.mp3" else "hamed_allah_a_tafkhim.mp3"
+            }
+            return "hamed_allah_u_tafkhim.mp3"
         }
 
         // 3. Direct check for Radiyallahu anhu / anha

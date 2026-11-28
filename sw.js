@@ -1,5 +1,5 @@
 // Service Worker for Al-Arabiyyah Bayna Yadayk PWA
-const CACHE_NAME = 'arabiya-pwa-v2';
+const CACHE_NAME = 'arabiya-pwa-v3';
 
 const STATIC_ASSETS = [
   './',
@@ -18,6 +18,11 @@ const STATIC_ASSETS = [
   './audio/words/salawat_human.mp3',
   './audio/words/radiyallahu_anhu.mp3',
   './audio/words/radiyallahu_anha.mp3',
+  './audio/words/hamed_allah_u_tafkhim.mp3',
+  './audio/words/hamed_allah_a_tafkhim.mp3',
+  './audio/words/hamed_allah_i_tafkhim.mp3',
+  './audio/words/hamed_allah_i_tarqiq.mp3',
+  './audio/words/hamed_allah_a_tarqiq.mp3',
   './audio/words/allah_damma.mp3',
   './audio/words/allah_kasra.mp3',
   './audio/words/allah_fatha.mp3'

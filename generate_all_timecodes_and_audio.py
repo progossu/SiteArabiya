@@ -16,9 +16,6 @@ VOICE = 'ar-SA-HamedNeural'
 SALAWAT = 'audio/words/salawat_human.mp3'
 RADIA_ANHU = 'audio/words/radiyallahu_anhu.mp3'
 RADIA_ANHA = 'audio/words/radiyallahu_anha.mp3'
-H_ALLAH_DAMMA = 'audio/words/h_allah_damma.mp3'
-H_ALLAH_KASRA = 'audio/words/h_allah_kasra.mp3'
-H_ALLAH_FATHA = 'audio/words/h_allah_fatha.mp3'
 
 QURAN_MAP = {
     'الفرقان/٣٢': 'audio/quran/furqan_32.mp3',
@@ -61,31 +58,49 @@ PCM_CACHE = {
     'SALAWAT': load_pcm(SALAWAT),
     'RADIA_ANHU': load_pcm(RADIA_ANHU),
     'RADIA_ANHA': load_pcm(RADIA_ANHA),
-    'H_ALLAH_DAMMA': load_pcm(H_ALLAH_DAMMA),
-    'H_ALLAH_KASRA': load_pcm(H_ALLAH_KASRA),
-    'H_ALLAH_FATHA': load_pcm(H_ALLAH_FATHA),
 }
 for ref, qpath in QURAN_MAP.items():
     if os.path.exists(qpath):
         PCM_CACHE[ref] = load_pcm(qpath)
-print(f"PCM Cache ready. Allahu damma duration: {len(PCM_CACHE['H_ALLAH_DAMMA'])/24000.0:.2f}s (Sheikh Muhammad Siddiq Al-Minshawi)")
+print("PCM Cache ready (HamedNeural continuous + authentic Salawat/Quran assets)")
 
 PUNCT_PATTERN = re.compile(r'[\u060C\u061B\u061F\u06D4.,:;()\[\]{}«»"\'—\-•…?!؟\s]')
 def clean_arabic_word(text):
     return PUNCT_PATTERN.sub('', text)
 
+def apply_tajwid_allah_for_tts(blk_tokens):
+    """Adjust only TTS prompt tokens so ar-SA-HamedNeural pronounces the Name of Allah
+    with strict Tajwid Tafkhim (after fatha/damma/pause) or Tarqiq (after kasra)."""
+    out = list(blk_tokens)
+    for idx, tok in enumerate(out):
+        cleaned = clean_arabic_word(tok)
+        norm = re.sub(r'[\u064B-\u065F\u0670\u0671]', '', cleaned)
+        norm = norm.replace('ٱ', 'ا').replace('إ', 'ا').replace('أ', 'ا').replace('آ', 'ا')
+        if norm not in ('الله', 'اللهم'):
+            continue
+
+        preceded_by_kasra = False
+        if idx > 0:
+            prev_raw = out[idx - 1].strip()
+            has_pause_punct = bool(re.search(r'[\u060C\u061B\u061F\u06D4.,:;!؟…«﴾—\-]$', prev_raw))
+            if not has_pause_punct:
+                prev_clean = clean_arabic_word(prev_raw)
+                if prev_clean.endswith('\u0650') or prev_clean in ('فِي', 'الَّذِي', 'الَّتِي', 'بَنِي', 'أَبِي'):
+                    preceded_by_kasra = True
+                elif prev_clean.endswith('ى'):
+                    # Prevent TTS from misreading alif maqsura before Allah as -i
+                    out[idx - 1] = re.sub(r'ى([^\u0600-\u06FF]*)$', r'ا\1', out[idx - 1])
+
+        if not preceded_by_kasra:
+            # Tafkhim cue in Saudi Neural TTS (only in TTS input, display text stays standard Fusha)
+            out[idx] = re.sub(
+                r'^([^\u0600-\u06FF]*)[اأإٱ][\u064E]?ل[\u0651\u064E]*ل[\u0651\u064E]*ه',
+                r'\1اَللَّاه',
+                tok
+            )
+    return out
+
 def is_allah_word(cleaned):
-    norm = re.sub(r'[\u064B-\u065F\u0670\u0671]', '', cleaned)
-    norm = norm.replace('ٱ', 'ا').replace('إ', 'ا').replace('أ', 'ا').replace('آ', 'ا')
-    if norm == "الله":
-        if 'ِ' in cleaned or 'هِ' in cleaned:
-            return 'H_ALLAH_KASRA'
-        elif 'ُ' in cleaned or 'هُ' in cleaned:
-            return 'H_ALLAH_DAMMA'
-        elif 'هَ' in cleaned or cleaned.endswith('َ'):
-            return 'H_ALLAH_FATHA'
-        else:
-            return 'H_ALLAH_DAMMA'
     return None
 
 def is_salawat(tokens, idx):
@@ -134,7 +149,7 @@ async def synth_text_chunk(text, has_next=False, token_count=1, pad_start_ms=30,
     # append a continuation word so Edge TTS articulates final Tashkeel / Harakat in continuous Wasl!
     synth_text = f"{text} بِالْحَقِّ" if has_next else text
 
-    h = hashlib.md5(f"{text}__wasl={has_next}".encode('utf-8')).hexdigest()
+    h = hashlib.md5(f"{text}__wasl={has_next}__hamed_allah_v2".encode('utf-8')).hexdigest()
     cache_pcm = os.path.join(TTS_CACHE_DIR, f"{h}.pcm")
     cache_wb = os.path.join(TTS_CACHE_DIR, f"{h}.json")
 
@@ -310,7 +325,8 @@ async def build_paragraph(u_num, p_data):
 
         for b_idx, (block_type, blk_tokens) in enumerate(blocks):
             if block_type == 'tts':
-                blk_text = " ".join(blk_tokens).replace('•', '').strip()
+                tts_prompt_tokens = apply_tajwid_allah_for_tts(blk_tokens)
+                blk_text = " ".join(tts_prompt_tokens).replace('•', '').strip()
                 has_next = (b_idx < len(blocks) - 1)
                 samples, wb_events = await synth_text_chunk(blk_text, has_next=has_next, token_count=len(blk_tokens))
                 all_pcm_chunks.append(samples)
