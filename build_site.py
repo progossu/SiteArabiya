@@ -526,11 +526,11 @@ def generate_unit_page(u_num):
     
     # Audio elements
     audio_elements = [
-        f'<audio id="audioMaster" src="audio/u{u_num}_full.mp3?v=fusha_v5" preload="metadata"></audio>'
+        f'<audio id="audioMaster" src="audio/u{u_num}_full.mp3?v=fusha_v6" preload="metadata"></audio>'
     ]
     for p in u['paragraphs']:
         p_id = p['id']
-        audio_elements.append(f'<audio id="audioPara{p_id}" src="audio/u{u_num}_para_{p_id}.mp3?v=fusha_v5" preload="metadata"></audio>')
+        audio_elements.append(f'<audio id="audioPara{p_id}" src="audio/u{u_num}_para_{p_id}.mp3?v=fusha_v6" preload="metadata"></audio>')
     audio_elements_html = '\n  '.join(audio_elements)
     
     # Paragraph cards
@@ -929,7 +929,7 @@ def generate_index_page():
           </div>
 
           <div class="unit-card-actions">
-            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u{u_num}_full.mp3?v=fusha_v5', this)" title="Слушать превью урока">▶ Аудио</button>
+            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u{u_num}_full.mp3?v=fusha_v6', this)" title="Слушать превью урока">▶ Аудио</button>
             <a href="unit{u_num}.html" class="btn-open-unit">
               <span>Изучать главу</span>
               <span>→</span>
