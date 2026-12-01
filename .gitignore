@@ -12,6 +12,7 @@ android_app/app/src/main/assets/audio/
 __pycache__/
 *.pyc
 audio/.tts_cache/
+audio/orus_u2/
 tmp*
 test_*
 anzalahu_*
