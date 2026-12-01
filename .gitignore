@@ -13,6 +13,8 @@ __pycache__/
 *.pyc
 audio/.tts_cache/
 audio/orus_u2/
+audio/orus_u3/
+audio/orus_u4/
 tmp*
 test_*
 anzalahu_*
