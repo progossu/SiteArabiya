@@ -23220,296 +23220,296 @@
       "wordIndex": 0,
       "word": "الْقِرَاءَةُ",
       "startMs": 0,
-      "endMs": 650
+      "endMs": 722
     },
     {
       "wordIndex": 1,
       "word": "مِفْتَاحٌ",
-      "startMs": 663,
-      "endMs": 1223
+      "startMs": 930,
+      "endMs": 1555
     },
     {
       "wordIndex": 2,
       "word": "مِنْ",
-      "startMs": 1236,
-      "endMs": 1366
+      "startMs": 1568,
+      "endMs": 1698
     },
     {
       "wordIndex": 3,
       "word": "مَفَاتِيحِ",
-      "startMs": 1379,
-      "endMs": 1900
+      "startMs": 1711,
+      "endMs": 2245
     },
     {
       "wordIndex": 4,
-      "word": "الْمَعْرِفَةِ،",
-      "startMs": 1913,
-      "endMs": 2616
+      "word": "الْمَعْرِفَةِ",
+      "startMs": 2258,
+      "endMs": 2974
     },
     {
       "wordIndex": 5,
       "word": "وَهِيَ",
-      "startMs": 2824,
-      "endMs": 3215
+      "startMs": 3183,
+      "endMs": 3586
     },
     {
       "wordIndex": 6,
       "word": "مِنْ",
-      "startMs": 3228,
-      "endMs": 3371
+      "startMs": 3599,
+      "endMs": 3742
     },
     {
       "wordIndex": 7,
       "word": "أَهَمِّ",
-      "startMs": 3384,
-      "endMs": 3749
+      "startMs": 3755,
+      "endMs": 4133
     },
     {
       "wordIndex": 8,
       "word": "أَسْبَابِ",
-      "startMs": 3762,
-      "endMs": 4244
+      "startMs": 4146,
+      "endMs": 4628
     },
     {
       "wordIndex": 9,
       "word": "تَقَدُّمِ",
-      "startMs": 4257,
-      "endMs": 4725
+      "startMs": 4641,
+      "endMs": 5110
     },
     {
       "wordIndex": 10,
-      "word": "الْمُجْتَمَعَاتِ؛",
-      "startMs": 4739,
-      "endMs": 5754
+      "word": "الْمُجْتَمَعَاتِ",
+      "startMs": 5123,
+      "endMs": 6177
     },
     {
       "wordIndex": 11,
       "word": "فَفِيهَا",
-      "startMs": 5962,
-      "endMs": 6535
+      "startMs": 6386,
+      "endMs": 6946
     },
     {
       "wordIndex": 12,
       "word": "مُجَالَسَةٌ",
-      "startMs": 6548,
-      "endMs": 7343
+      "startMs": 6959,
+      "endMs": 7753
     },
     {
       "wordIndex": 13,
       "word": "لِلْكُتَّابِ",
-      "startMs": 7356,
-      "endMs": 8046
+      "startMs": 7766,
+      "endMs": 8443
     },
     {
       "wordIndex": 14,
-      "word": "وَالْعُلَمَاءِ،",
-      "startMs": 8059,
-      "endMs": 8931
+      "word": "وَالْعُلَمَاءِ",
+      "startMs": 8456,
+      "endMs": 9341
     },
     {
       "wordIndex": 15,
       "word": "وَمَعْرِفَةٌ",
-      "startMs": 9192,
-      "endMs": 10025
+      "startMs": 9602,
+      "endMs": 10435
     },
     {
       "wordIndex": 16,
       "word": "بِأَخْبَارِ",
-      "startMs": 10038,
-      "endMs": 10598
+      "startMs": 10448,
+      "endMs": 11008
     },
     {
       "wordIndex": 17,
       "word": "السَّالِفِينَ",
-      "startMs": 10611,
-      "endMs": 11340
+      "startMs": 11021,
+      "endMs": 11737
     },
     {
       "wordIndex": 18,
       "word": "وَالْمُعَاصِرِينَ",
-      "startMs": 11353,
-      "endMs": 12317
+      "startMs": 11750,
+      "endMs": 12714
     },
     {
       "wordIndex": 19,
-      "word": "وَعُلُومِهِمْ.",
-      "startMs": 12330,
-      "endMs": 13228
+      "word": "وَعُلُومِهِمْ",
+      "startMs": 12727,
+      "endMs": 13638
     },
     {
       "wordIndex": 20,
       "word": "وَالْأَمْرُ",
-      "startMs": 14142,
-      "endMs": 14702
+      "startMs": 14552,
+      "endMs": 15216
     },
     {
       "wordIndex": 21,
       "word": "بِالْقِرَاءَةِ",
-      "startMs": 14715,
-      "endMs": 15509
+      "startMs": 15398,
+      "endMs": 16258
     },
     {
       "wordIndex": 22,
       "word": "هُوَ",
-      "startMs": 15522,
-      "endMs": 15782
+      "startMs": 16271,
+      "endMs": 16505
     },
     {
       "wordIndex": 23,
       "word": "أَوَّلُ",
-      "startMs": 15795,
-      "endMs": 16147
+      "startMs": 16518,
+      "endMs": 16883
     },
     {
       "wordIndex": 24,
       "word": "مَا",
-      "startMs": 16160,
-      "endMs": 16303
+      "startMs": 16896,
+      "endMs": 17052
     },
     {
       "wordIndex": 25,
       "word": "نَزَلَ",
-      "startMs": 16316,
-      "endMs": 16694
+      "startMs": 17065,
+      "endMs": 17429
     },
     {
       "wordIndex": 26,
       "word": "عَلَى",
-      "startMs": 16707,
-      "endMs": 16863
+      "startMs": 17442,
+      "endMs": 17612
     },
     {
       "wordIndex": 27,
       "word": "النَّبِيِّ",
-      "startMs": 16876,
-      "endMs": 17358
+      "startMs": 17625,
+      "endMs": 18093
     },
     {
       "wordIndex": 28,
       "word": "ﷺ",
-      "startMs": 17383,
-      "endMs": 19492
+      "startMs": 18118,
+      "endMs": 20227
     },
     {
       "wordIndex": 29,
       "word": "مِنَ",
-      "startMs": 19492,
-      "endMs": 19696
+      "startMs": 20227,
+      "endMs": 20432
     },
     {
       "wordIndex": 30,
-      "word": "الْوَحْيِ:",
-      "startMs": 19709,
-      "endMs": 20295
+      "word": "الْوَحْيِ",
+      "startMs": 20445,
+      "endMs": 21031
     },
     {
       "isQuran": true,
       "quranIndex": 0,
       "ayahText": "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",
-      "startMs": 20323,
-      "endMs": 28160
+      "startMs": 21058,
+      "endMs": 28895
     },
     {
       "wordIndex": 31,
       "word": "وَيَحْرِصُ",
-      "startMs": 28160,
-      "endMs": 28736
+      "startMs": 28895,
+      "endMs": 29472
     },
     {
       "wordIndex": 32,
       "word": "الْمُرَبُّونَ",
-      "startMs": 28749,
-      "endMs": 29400
+      "startMs": 29485,
+      "endMs": 30136
     },
     {
       "wordIndex": 33,
       "word": "عَلَى",
-      "startMs": 29413,
-      "endMs": 29648
+      "startMs": 30149,
+      "endMs": 30383
     },
     {
       "wordIndex": 34,
       "word": "تَعْلِيمِ",
-      "startMs": 29661,
-      "endMs": 30116
+      "startMs": 30396,
+      "endMs": 30852
     },
     {
       "wordIndex": 35,
       "word": "الْأَطْفَالِ",
-      "startMs": 30129,
-      "endMs": 30637
+      "startMs": 30865,
+      "endMs": 31373
     },
     {
       "wordIndex": 36,
       "word": "الْقِرَاءَةَ",
-      "startMs": 30650,
-      "endMs": 31340
+      "startMs": 31386,
+      "endMs": 32076
     },
     {
       "wordIndex": 37,
       "word": "فِي",
-      "startMs": 31353,
-      "endMs": 31536
+      "startMs": 32089,
+      "endMs": 32271
     },
     {
       "wordIndex": 38,
       "word": "وَقْتٍ",
-      "startMs": 31549,
-      "endMs": 31978
+      "startMs": 32284,
+      "endMs": 32714
     },
     {
       "wordIndex": 39,
       "word": "مُبَكِّرٍ",
-      "startMs": 31991,
-      "endMs": 32551
+      "startMs": 32727,
+      "endMs": 33287
     },
     {
       "wordIndex": 40,
       "word": "مِنْ",
-      "startMs": 32564,
-      "endMs": 32668
+      "startMs": 33300,
+      "endMs": 33404
     },
     {
       "wordIndex": 41,
-      "word": "أَعْمَارِهِمْ.",
-      "startMs": 32681,
-      "endMs": 33606
+      "word": "أَعْمَارِهِمْ",
+      "startMs": 33417,
+      "endMs": 34342
     },
     {
       "wordIndex": 42,
       "word": "وَعَادَةُ",
-      "startMs": 34519,
-      "endMs": 35131
+      "startMs": 35255,
+      "endMs": 35867
     },
     {
       "wordIndex": 43,
       "word": "الْقِرَاءَةِ",
-      "startMs": 35144,
-      "endMs": 35822
+      "startMs": 35880,
+      "endMs": 36557
     },
     {
       "wordIndex": 44,
       "word": "لَدَى",
-      "startMs": 35835,
-      "endMs": 36030
+      "startMs": 36570,
+      "endMs": 36765
     },
     {
       "wordIndex": 45,
       "word": "الْأَطْفَالِ",
-      "startMs": 36043,
-      "endMs": 36642
+      "startMs": 36778,
+      "endMs": 37377
     },
     {
       "wordIndex": 46,
       "word": "تَمُرُّ",
-      "startMs": 36655,
-      "endMs": 37085
+      "startMs": 37390,
+      "endMs": 37820
     },
     {
       "wordIndex": 47,
-      "word": "بِمَرَاحِلَ.",
-      "startMs": 37098,
-      "endMs": 37957
+      "word": "بِمَرَاحِلَ",
+      "startMs": 37833,
+      "endMs": 38693
     }
   ],
   "5_1": [
@@ -23517,296 +23517,296 @@
       "wordIndex": 0,
       "word": "الْقِرَاءَةُ",
       "startMs": 0,
-      "endMs": 650
+      "endMs": 722
     },
     {
       "wordIndex": 1,
       "word": "مِفْتَاحٌ",
-      "startMs": 663,
-      "endMs": 1223
+      "startMs": 930,
+      "endMs": 1555
     },
     {
       "wordIndex": 2,
       "word": "مِنْ",
-      "startMs": 1236,
-      "endMs": 1366
+      "startMs": 1568,
+      "endMs": 1698
     },
     {
       "wordIndex": 3,
       "word": "مَفَاتِيحِ",
-      "startMs": 1379,
-      "endMs": 1900
+      "startMs": 1711,
+      "endMs": 2245
     },
     {
       "wordIndex": 4,
-      "word": "الْمَعْرِفَةِ،",
-      "startMs": 1913,
-      "endMs": 2616
+      "word": "الْمَعْرِفَةِ",
+      "startMs": 2258,
+      "endMs": 2974
     },
     {
       "wordIndex": 5,
       "word": "وَهِيَ",
-      "startMs": 2824,
-      "endMs": 3215
+      "startMs": 3183,
+      "endMs": 3586
     },
     {
       "wordIndex": 6,
       "word": "مِنْ",
-      "startMs": 3228,
-      "endMs": 3371
+      "startMs": 3599,
+      "endMs": 3742
     },
     {
       "wordIndex": 7,
       "word": "أَهَمِّ",
-      "startMs": 3384,
-      "endMs": 3749
+      "startMs": 3755,
+      "endMs": 4133
     },
     {
       "wordIndex": 8,
       "word": "أَسْبَابِ",
-      "startMs": 3762,
-      "endMs": 4244
+      "startMs": 4146,
+      "endMs": 4628
     },
     {
       "wordIndex": 9,
       "word": "تَقَدُّمِ",
-      "startMs": 4257,
-      "endMs": 4725
+      "startMs": 4641,
+      "endMs": 5110
     },
     {
       "wordIndex": 10,
-      "word": "الْمُجْتَمَعَاتِ؛",
-      "startMs": 4739,
-      "endMs": 5754
+      "word": "الْمُجْتَمَعَاتِ",
+      "startMs": 5123,
+      "endMs": 6177
     },
     {
       "wordIndex": 11,
       "word": "فَفِيهَا",
-      "startMs": 5962,
-      "endMs": 6535
+      "startMs": 6386,
+      "endMs": 6946
     },
     {
       "wordIndex": 12,
       "word": "مُجَالَسَةٌ",
-      "startMs": 6548,
-      "endMs": 7343
+      "startMs": 6959,
+      "endMs": 7753
     },
     {
       "wordIndex": 13,
       "word": "لِلْكُتَّابِ",
-      "startMs": 7356,
-      "endMs": 8046
+      "startMs": 7766,
+      "endMs": 8443
     },
     {
       "wordIndex": 14,
-      "word": "وَالْعُلَمَاءِ،",
-      "startMs": 8059,
-      "endMs": 8931
+      "word": "وَالْعُلَمَاءِ",
+      "startMs": 8456,
+      "endMs": 9341
     },
     {
       "wordIndex": 15,
       "word": "وَمَعْرِفَةٌ",
-      "startMs": 9192,
-      "endMs": 10025
+      "startMs": 9602,
+      "endMs": 10435
     },
     {
       "wordIndex": 16,
       "word": "بِأَخْبَارِ",
-      "startMs": 10038,
-      "endMs": 10598
+      "startMs": 10448,
+      "endMs": 11008
     },
     {
       "wordIndex": 17,
       "word": "السَّالِفِينَ",
-      "startMs": 10611,
-      "endMs": 11340
+      "startMs": 11021,
+      "endMs": 11737
     },
     {
       "wordIndex": 18,
       "word": "وَالْمُعَاصِرِينَ",
-      "startMs": 11353,
-      "endMs": 12317
+      "startMs": 11750,
+      "endMs": 12714
     },
     {
       "wordIndex": 19,
-      "word": "وَعُلُومِهِمْ.",
-      "startMs": 12330,
-      "endMs": 13228
+      "word": "وَعُلُومِهِمْ",
+      "startMs": 12727,
+      "endMs": 13638
     },
     {
       "wordIndex": 20,
       "word": "وَالْأَمْرُ",
-      "startMs": 14142,
-      "endMs": 14702
+      "startMs": 14552,
+      "endMs": 15216
     },
     {
       "wordIndex": 21,
       "word": "بِالْقِرَاءَةِ",
-      "startMs": 14715,
-      "endMs": 15509
+      "startMs": 15398,
+      "endMs": 16258
     },
     {
       "wordIndex": 22,
       "word": "هُوَ",
-      "startMs": 15522,
-      "endMs": 15782
+      "startMs": 16271,
+      "endMs": 16505
     },
     {
       "wordIndex": 23,
       "word": "أَوَّلُ",
-      "startMs": 15795,
-      "endMs": 16147
+      "startMs": 16518,
+      "endMs": 16883
     },
     {
       "wordIndex": 24,
       "word": "مَا",
-      "startMs": 16160,
-      "endMs": 16303
+      "startMs": 16896,
+      "endMs": 17052
     },
     {
       "wordIndex": 25,
       "word": "نَزَلَ",
-      "startMs": 16316,
-      "endMs": 16694
+      "startMs": 17065,
+      "endMs": 17429
     },
     {
       "wordIndex": 26,
       "word": "عَلَى",
-      "startMs": 16707,
-      "endMs": 16863
+      "startMs": 17442,
+      "endMs": 17612
     },
     {
       "wordIndex": 27,
       "word": "النَّبِيِّ",
-      "startMs": 16876,
-      "endMs": 17358
+      "startMs": 17625,
+      "endMs": 18093
     },
     {
       "wordIndex": 28,
       "word": "ﷺ",
-      "startMs": 17383,
-      "endMs": 19492
+      "startMs": 18118,
+      "endMs": 20227
     },
     {
       "wordIndex": 29,
       "word": "مِنَ",
-      "startMs": 19492,
-      "endMs": 19696
+      "startMs": 20227,
+      "endMs": 20432
     },
     {
       "wordIndex": 30,
-      "word": "الْوَحْيِ:",
-      "startMs": 19709,
-      "endMs": 20295
+      "word": "الْوَحْيِ",
+      "startMs": 20445,
+      "endMs": 21031
     },
     {
       "isQuran": true,
       "quranIndex": 0,
       "ayahText": "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",
-      "startMs": 20323,
-      "endMs": 28160
+      "startMs": 21058,
+      "endMs": 28895
     },
     {
       "wordIndex": 31,
       "word": "وَيَحْرِصُ",
-      "startMs": 28160,
-      "endMs": 28736
+      "startMs": 28895,
+      "endMs": 29472
     },
     {
       "wordIndex": 32,
       "word": "الْمُرَبُّونَ",
-      "startMs": 28749,
-      "endMs": 29400
+      "startMs": 29485,
+      "endMs": 30136
     },
     {
       "wordIndex": 33,
       "word": "عَلَى",
-      "startMs": 29413,
-      "endMs": 29648
+      "startMs": 30149,
+      "endMs": 30383
     },
     {
       "wordIndex": 34,
       "word": "تَعْلِيمِ",
-      "startMs": 29661,
-      "endMs": 30116
+      "startMs": 30396,
+      "endMs": 30852
     },
     {
       "wordIndex": 35,
       "word": "الْأَطْفَالِ",
-      "startMs": 30129,
-      "endMs": 30637
+      "startMs": 30865,
+      "endMs": 31373
     },
     {
       "wordIndex": 36,
       "word": "الْقِرَاءَةَ",
-      "startMs": 30650,
-      "endMs": 31340
+      "startMs": 31386,
+      "endMs": 32076
     },
     {
       "wordIndex": 37,
       "word": "فِي",
-      "startMs": 31353,
-      "endMs": 31536
+      "startMs": 32089,
+      "endMs": 32271
     },
     {
       "wordIndex": 38,
       "word": "وَقْتٍ",
-      "startMs": 31549,
-      "endMs": 31978
+      "startMs": 32284,
+      "endMs": 32714
     },
     {
       "wordIndex": 39,
       "word": "مُبَكِّرٍ",
-      "startMs": 31991,
-      "endMs": 32551
+      "startMs": 32727,
+      "endMs": 33287
     },
     {
       "wordIndex": 40,
       "word": "مِنْ",
-      "startMs": 32564,
-      "endMs": 32668
+      "startMs": 33300,
+      "endMs": 33404
     },
     {
       "wordIndex": 41,
-      "word": "أَعْمَارِهِمْ.",
-      "startMs": 32681,
-      "endMs": 33606
+      "word": "أَعْمَارِهِمْ",
+      "startMs": 33417,
+      "endMs": 34342
     },
     {
       "wordIndex": 42,
       "word": "وَعَادَةُ",
-      "startMs": 34519,
-      "endMs": 35131
+      "startMs": 35255,
+      "endMs": 35867
     },
     {
       "wordIndex": 43,
       "word": "الْقِرَاءَةِ",
-      "startMs": 35144,
-      "endMs": 35822
+      "startMs": 35880,
+      "endMs": 36557
     },
     {
       "wordIndex": 44,
       "word": "لَدَى",
-      "startMs": 35835,
-      "endMs": 36030
+      "startMs": 36570,
+      "endMs": 36765
     },
     {
       "wordIndex": 45,
       "word": "الْأَطْفَالِ",
-      "startMs": 36043,
-      "endMs": 36642
+      "startMs": 36778,
+      "endMs": 37377
     },
     {
       "wordIndex": 46,
       "word": "تَمُرُّ",
-      "startMs": 36655,
-      "endMs": 37085
+      "startMs": 37390,
+      "endMs": 37820
     },
     {
       "wordIndex": 47,
-      "word": "بِمَرَاحِلَ.",
-      "startMs": 37098,
-      "endMs": 37957
+      "word": "بِمَرَاحِلَ",
+      "startMs": 37833,
+      "endMs": 38693
     }
   ],
   "u5_para_2": [
