@@ -30,7 +30,12 @@ import com.arabiyyah.app.ui.screens.UnitDetailScreen
 import com.arabiyyah.app.ui.screens.UnitListScreen
 import com.arabiyyah.app.ui.screens.VocabularyScreen
 import com.arabiyyah.app.ui.screens.VerbsScreen
+import com.arabiyyah.app.ui.theme.ArabicFontOption
 import com.arabiyyah.app.ui.theme.ArabiyyahTheme
+import com.arabiyyah.app.ui.theme.LocalArabicFontOption
+import com.arabiyyah.app.ui.theme.LocalArabicFontSizeSp
+import com.arabiyyah.app.ui.theme.LocalSetArabicFontOption
+import com.arabiyyah.app.ui.theme.LocalSetArabicFontSize
 import com.arabiyyah.app.ui.theme.LocalThemeIsDark
 import com.arabiyyah.app.ui.theme.LocalThemeToggle
 import com.arabiyyah.app.ui.theme.ThemePreferences
@@ -51,10 +56,32 @@ open class MainActivity : ComponentActivity() {
                 mutableStateOf(ThemePreferences.getInitialDarkMode(context))
             }
 
+            var arabicFontSizeSp by rememberSaveable {
+                mutableStateOf(ThemePreferences.getArabicFontSize(context))
+            }
+
+            var arabicFontKey by rememberSaveable {
+                mutableStateOf(ThemePreferences.getArabicFontOption(context).key)
+            }
+
             val toggleTheme = {
                 val next = !isDarkTheme
                 isDarkTheme = next
                 ThemePreferences.saveDarkMode(context, next)
+            }
+
+            val updateFontSize: (Float) -> Unit = { newSize ->
+                val clamped = newSize.coerceIn(
+                    ThemePreferences.MIN_FONT_SIZE_SP,
+                    ThemePreferences.MAX_FONT_SIZE_SP
+                )
+                arabicFontSizeSp = clamped
+                ThemePreferences.saveArabicFontSize(context, clamped)
+            }
+
+            val updateFontOption: (ArabicFontOption) -> Unit = { option ->
+                arabicFontKey = option.key
+                ThemePreferences.saveArabicFontOption(context, option)
             }
 
             DisposableEffect(Unit) {
@@ -67,7 +94,11 @@ open class MainActivity : ComponentActivity() {
                 CompositionLocalProvider(
                     LocalAudioPlayerManager provides playerManager,
                     LocalThemeIsDark provides isDarkTheme,
-                    LocalThemeToggle provides toggleTheme
+                    LocalThemeToggle provides toggleTheme,
+                    LocalArabicFontSizeSp provides arabicFontSizeSp,
+                    LocalArabicFontOption provides ArabicFontOption.fromKey(arabicFontKey),
+                    LocalSetArabicFontSize provides updateFontSize,
+                    LocalSetArabicFontOption provides updateFontOption
                 ) {
                     Surface(
                         modifier = Modifier.fillMaxSize(),

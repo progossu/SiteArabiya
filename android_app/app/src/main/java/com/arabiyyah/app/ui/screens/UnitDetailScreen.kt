@@ -38,6 +38,7 @@ import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Diamond
 import androidx.compose.material.icons.filled.FormatSize
 import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.School
@@ -77,6 +78,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -93,6 +95,7 @@ import com.arabiyyah.app.data.UnitData
 import com.arabiyyah.app.data.Verb
 import com.arabiyyah.app.data.VocabWord
 import com.arabiyyah.app.ui.components.AudioMasterBar
+import com.arabiyyah.app.ui.components.FontSettingsDialog
 import com.arabiyyah.app.ui.components.QuranAyahCard
 import com.arabiyyah.app.ui.components.WordPopupDialog
 import com.arabiyyah.app.ui.components.cleanArabicWord
@@ -104,6 +107,8 @@ import com.arabiyyah.app.ui.theme.EmeraldContainer
 import com.arabiyyah.app.ui.theme.EmeraldDark
 import com.arabiyyah.app.ui.theme.EmeraldPrimary
 import com.arabiyyah.app.ui.theme.GoldAccent
+import com.arabiyyah.app.ui.theme.LocalArabicFontOption
+import com.arabiyyah.app.ui.theme.LocalArabicFontSizeSp
 import com.arabiyyah.app.ui.theme.LocalThemeIsDark
 import com.arabiyyah.app.ui.theme.LocalThemeToggle
 import com.arabiyyah.app.ui.theme.OnEmeraldContainer
@@ -180,10 +185,13 @@ fun UnitDetailScreen(
     var glossaryData by remember { mutableStateOf<GlossaryData?>(null) }
     var isLoading by remember { mutableStateOf(true) }
 
-    // User readability settings
+    // User readability settings (shared globally + persisted)
     var showTashkeel by remember { mutableStateOf(true) }
-    var arabicFontSize by remember { mutableStateOf(26.sp) }
-    var showFontSizeMenu by remember { mutableStateOf(false) }
+    var showFontDialog by remember { mutableStateOf(false) }
+    var showSectionsMenu by remember { mutableStateOf(false) }
+    val arabicFontSizeSp = LocalArabicFontSizeSp.current
+    val arabicFontSize = arabicFontSizeSp.sp
+    val arabicFontOption = LocalArabicFontOption.current
 
     LaunchedEffect(unitNum) {
         unitData = JsonDataLoader.loadUnit(context, unitNum)
@@ -206,7 +214,7 @@ fun UnitDetailScreen(
     var matchedVerbForDialog by remember { mutableStateOf<Verb?>(null) }
     var vocalizedWordForDialog by remember { mutableStateOf("") }
 
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalThemeIsDark.current
     val lazyListState = rememberLazyListState()
 
     // Smoothly scroll to active paragraph card when audio starts playing
@@ -274,40 +282,13 @@ fun UnitDetailScreen(
                         modifier = Modifier.padding(end = 4.dp)
                     )
 
-                    // Font Size Selector (User Request #1: Font size change)
-                    Box {
-                        IconButton(onClick = { showFontSizeMenu = true }) {
-                            Icon(
-                                imageVector = Icons.Default.FormatSize,
-                                contentDescription = "Размер шрифта",
-                                tint = GoldAccent
-                            )
-                        }
-                        DropdownMenu(
-                            expanded = showFontSizeMenu,
-                            onDismissRequest = { showFontSizeMenu = false }
-                        ) {
-                            listOf(
-                                "Мелкий (22sp)" to 22.sp,
-                                "Стандартный (26sp)" to 26.sp,
-                                "Крупный (30sp)" to 30.sp,
-                                "Очень крупный (34sp)" to 34.sp
-                            ).forEach { (label, size) ->
-                                DropdownMenuItem(
-                                    text = {
-                                        Text(
-                                            text = label,
-                                            fontWeight = if (arabicFontSize == size) FontWeight.Bold else FontWeight.Normal,
-                                            color = if (arabicFontSize == size) EmeraldPrimary else MaterialTheme.colorScheme.onSurface
-                                        )
-                                    },
-                                    onClick = {
-                                        arabicFontSize = size
-                                        showFontSizeMenu = false
-                                    }
-                                )
-                            }
-                        }
+                    // Font Settings Dialog Trigger (size + typeface)
+                    IconButton(onClick = { showFontDialog = true }) {
+                        Icon(
+                            imageVector = Icons.Default.FormatSize,
+                            contentDescription = "Настройки шрифта",
+                            tint = GoldAccent
+                        )
                     }
 
                     // Day / Night Mode Toggle
@@ -321,40 +302,52 @@ fun UnitDetailScreen(
                         )
                     }
 
-                    // Vocabulary Screen Shortcut
-                    IconButton(onClick = { onNavigateToVocabulary(unitNum) }) {
-                        Icon(
-                            imageVector = Icons.Default.Translate,
-                            contentDescription = "Словарь урока",
-                            tint = GoldAccent
-                        )
-                    }
-
-                    // Verbs Screen Shortcut
-                    IconButton(onClick = { onNavigateToVerbs(unitNum) }) {
-                        Icon(
-                            imageVector = Icons.Default.AutoStories,
-                            contentDescription = "Глаголы урока",
-                            tint = GoldAccent
-                        )
-                    }
-
-                    // Collocations Screen Shortcut
-                    IconButton(onClick = { onNavigateToCollocations(unitNum) }) {
-                        Icon(
-                            imageVector = Icons.Default.Diamond,
-                            contentDescription = "Словосочетания урока",
-                            tint = GoldAccent
-                        )
-                    }
-
-                    // Grammar & I'rab Screen Shortcut
-                    IconButton(onClick = { onNavigateToGrammar(unitNum, 0) }) {
-                        Icon(
-                            imageVector = Icons.Default.School,
-                            contentDescription = "Грамматика и и'раб",
-                            tint = GoldAccent
-                        )
+                    // Overflow Menu for Unit Sections (keeps TopAppBar uncrowded on small screens)
+                    Box {
+                        IconButton(onClick = { showSectionsMenu = true }) {
+                            Icon(
+                                imageVector = Icons.Default.MoreVert,
+                                contentDescription = "Разделы урока",
+                                tint = Color.White
+                            )
+                        }
+                        DropdownMenu(
+                            expanded = showSectionsMenu,
+                            onDismissRequest = { showSectionsMenu = false }
+                        ) {
+                            DropdownMenuItem(
+                                leadingIcon = { Icon(Icons.Default.Translate, contentDescription = null, tint = EmeraldPrimary) },
+                                text = { Text("Словарь урока (المفردات)") },
+                                onClick = {
+                                    showSectionsMenu = false
+                                    onNavigateToVocabulary(unitNum)
+                                }
+                            )
+                            DropdownMenuItem(
+                                leadingIcon = { Icon(Icons.Default.AutoStories, contentDescription = null, tint = EmeraldPrimary) },
+                                text = { Text("Глаголы урока (الأفعال)") },
+                                onClick = {
+                                    showSectionsMenu = false
+                                    onNavigateToVerbs(unitNum)
+                                }
+                            )
+                            DropdownMenuItem(
+                                leadingIcon = { Icon(Icons.Default.Diamond, contentDescription = null, tint = EmeraldPrimary) },
+                                text = { Text("Выражения (التراكيب)") },
+                                onClick = {
+                                    showSectionsMenu = false
+                                    onNavigateToCollocations(unitNum)
+                                }
+                            )
+                            DropdownMenuItem(
+                                leadingIcon = { Icon(Icons.Default.School, contentDescription = null, tint = EmeraldPrimary) },
+                                text = { Text("Грамматика и и'раб (القواعد)") },
+                                onClick = {
+                                    showSectionsMenu = false
+                                    onNavigateToGrammar(unitNum, 0)
+                                }
+                            )
+                        }
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -495,6 +488,7 @@ fun UnitDetailScreen(
                         activeQuranIndex = if (isThisParagraphPlaying) activeQuranIndex else -1,
                         showTashkeel = showTashkeel,
                         fontSize = arabicFontSize,
+                        fontFamily = arabicFontOption.fontFamily,
                         audioPlayerManager = audioPlayerManager,
                         onWordClick = { rawWord, wordIdx ->
                             val translation = JsonDataLoader.getWordTranslation(
@@ -731,6 +725,10 @@ fun UnitDetailScreen(
                 onDismiss = { selectedWordForDialog = null }
             )
         }
+
+        if (showFontDialog) {
+            FontSettingsDialog(onDismiss = { showFontDialog = false })
+        }
     }
 }
 
@@ -744,11 +742,12 @@ private fun ParagraphCard(
     activeQuranIndex: Int = -1,
     showTashkeel: Boolean,
     fontSize: TextUnit,
+    fontFamily: FontFamily,
     audioPlayerManager: AudioPlayerManager,
     onWordClick: (rawWord: String, wordIdx: Int) -> Unit,
     onPlayParagraph: () -> Unit
 ) {
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalThemeIsDark.current
 
     Card(
         modifier = Modifier
@@ -828,12 +827,14 @@ private fun ParagraphCard(
 
                 // Centered Arabic Title - Larger, Distinctive Color & Weight
                 if (paragraph.titleAr.isNotBlank()) {
+                    val titleSize = (fontSize.value * 0.92f).coerceIn(20f, 34f).sp
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
                         text = if (showTashkeel) paragraph.titleAr else stripDiacritics(paragraph.titleAr),
                         style = ArabicTitleStyle.copy(
-                            fontSize = 24.sp,
-                            lineHeight = 36.sp,
+                            fontFamily = fontFamily,
+                            fontSize = titleSize,
+                            lineHeight = (titleSize.value * 1.55f).sp,
                             color = if (isDark) GoldAccent else EmeraldPrimary,
                             textAlign = TextAlign.Center
                         ),
@@ -923,8 +924,9 @@ private fun ParagraphCard(
                                             Text(
                                                 text = displayText,
                                                 style = ArabicParagraphStyle.copy(
+                                                    fontFamily = fontFamily,
                                                     fontSize = fontSize,
-                                                    lineHeight = (fontSize.value * 1.85f).sp,
+                                                    lineHeight = (fontSize.value * 1.95f).sp,
                                                     color = animatedTextColor,
                                                     fontWeight = if (isHighlighted) FontWeight.ExtraBold else FontWeight.Normal
                                                 )

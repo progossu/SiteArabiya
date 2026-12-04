@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.FormatSize
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -49,9 +50,13 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.arabiyyah.app.data.JsonDataLoader
 import com.arabiyyah.app.data.UnitData
+import com.arabiyyah.app.ui.components.FontSettingsDialog
+import com.arabiyyah.app.ui.theme.ArabicFontOption
 import com.arabiyyah.app.ui.theme.ArabicTitleStyle
 import com.arabiyyah.app.ui.theme.EmeraldPrimary
 import com.arabiyyah.app.ui.theme.GoldAccent
+import com.arabiyyah.app.ui.theme.LocalArabicFontOption
+import com.arabiyyah.app.ui.theme.LocalArabicFontSizeSp
 import com.arabiyyah.app.ui.theme.LocalThemeIsDark
 import com.arabiyyah.app.ui.theme.LocalThemeToggle
 
@@ -70,6 +75,9 @@ fun GrammarIrabScreen(
 
     val isDarkTheme = LocalThemeIsDark.current
     val onToggleTheme = LocalThemeToggle.current
+    val arabicFontSizeSp = LocalArabicFontSizeSp.current
+    val arabicFontOption = LocalArabicFontOption.current
+    var showFontDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         units = JsonDataLoader.loadUnits(context)
@@ -85,8 +93,8 @@ fun GrammarIrabScreen(
         else currentUnit?.irabBlocks.orEmpty()
     }
 
-    val htmlContent = remember(blocks, isDarkTheme, selectedTab, selectedUnitNum) {
-        buildStyledHtmlDocument(blocks, isDarkTheme, selectedTab)
+    val htmlContent = remember(blocks, isDarkTheme, selectedTab, selectedUnitNum, arabicFontSizeSp, arabicFontOption) {
+        buildStyledHtmlDocument(blocks, isDarkTheme, selectedTab, arabicFontSizeSp, arabicFontOption)
     }
 
     Scaffold(
@@ -116,6 +124,13 @@ fun GrammarIrabScreen(
                     }
                 },
                 actions = {
+                    IconButton(onClick = { showFontDialog = true }) {
+                        Icon(
+                            imageVector = Icons.Default.FormatSize,
+                            contentDescription = "Настройки шрифта",
+                            tint = GoldAccent
+                        )
+                    }
                     IconButton(onClick = onToggleTheme) {
                         Icon(
                             imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
@@ -227,6 +242,9 @@ fun GrammarIrabScreen(
                 }
             }
         }
+        if (showFontDialog) {
+            FontSettingsDialog(onDismiss = { showFontDialog = false })
+        }
     }
 }
 
@@ -242,13 +260,14 @@ private fun GrammarWebViewContent(
             WebView(ctx).apply {
                 setBackgroundColor(AndroidColor.TRANSPARENT)
                 settings.javaScriptEnabled = false
+                settings.allowFileAccess = true
                 settings.loadWithOverviewMode = true
                 settings.useWideViewPort = true
                 settings.builtInZoomControls = false
             }
         },
         update = { webView ->
-            webView.loadDataWithBaseURL(null, html, "text/html", "utf-8", null)
+            webView.loadDataWithBaseURL("file:///android_res/", html, "text/html", "utf-8", null)
         }
     )
 }
@@ -256,7 +275,9 @@ private fun GrammarWebViewContent(
 private fun buildStyledHtmlDocument(
     blocks: List<String>,
     isDark: Boolean,
-    selectedTab: Int
+    selectedTab: Int,
+    arabicFontSizeSp: Float,
+    arabicFontOption: ArabicFontOption
 ): String {
     val bg = if (isDark) "#0F172A" else "#F8FAFC"
     val cardBg = if (isDark) "#1E293B" else "#FFFFFF"
@@ -267,6 +288,36 @@ private fun buildStyledHtmlDocument(
     val primary = if (isDark) "#34D399" else "#059669"
     val gold = if (isDark) "#FBBF24" else "#B45309"
 
+    val arabicCssFont = when (arabicFontOption) {
+        ArabicFontOption.AMIRI -> "'AmiriApp', serif"
+        ArabicFontOption.SCHEHERAZADE -> "'ScheherazadeApp', serif"
+        ArabicFontOption.SERIF -> "serif"
+        ArabicFontOption.SANS -> "sans-serif"
+    }
+    val arabicFontPx = (arabicFontSizeSp * 0.78f).coerceIn(15f, 28f).toInt()
+    val fontFaceCss = """
+        @font-face {
+          font-family: 'AmiriApp';
+          src: url('file:///android_res/font/amiri_regular.ttf');
+          font-weight: 400;
+        }
+        @font-face {
+          font-family: 'AmiriApp';
+          src: url('file:///android_res/font/amiri_bold.ttf');
+          font-weight: 700;
+        }
+        @font-face {
+          font-family: 'ScheherazadeApp';
+          src: url('file:///android_res/font/scheherazade_new_regular.ttf');
+          font-weight: 400;
+        }
+        @font-face {
+          font-family: 'ScheherazadeApp';
+          src: url('file:///android_res/font/scheherazade_new_bold.ttf');
+          font-weight: 700;
+        }
+    """.trimIndent()
+
     val bodyContent = blocks.joinToString("\n<div class=\"spacer\"></div>\n")
 
     return """
@@ -276,6 +327,7 @@ private fun buildStyledHtmlDocument(
           <meta charset="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1.0" />
           <style>
+            $fontFaceCss
             * { box-sizing: border-box; }
             body {
               margin: 0;
@@ -298,15 +350,16 @@ private fun buildStyledHtmlDocument(
             .grammar-card-title, .rule-box h3, .irab-phrase-ar {
               font-weight: 700;
               color: $primary;
-              font-size: 17px;
+              font-family: $arabicCssFont;
+              font-size: ${arabicFontPx}px;
               margin: 0 0 10px 0;
             }
             .irab-phrase-ar, .ar, .arabic-text, .irab-target, .irab-word, .irab-desc-ar, .td-ar, .quran-ayah {
               direction: rtl;
               unicode-bidi: isolate;
-              font-family: serif;
-              font-size: 18px;
-              line-height: 1.9;
+              font-family: $arabicCssFont;
+              font-size: ${arabicFontPx}px;
+              line-height: 1.95;
             }
             .irab-phrase-header {
               background: $altBg;

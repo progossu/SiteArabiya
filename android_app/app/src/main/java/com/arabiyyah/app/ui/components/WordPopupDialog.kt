@@ -46,6 +46,8 @@ import com.arabiyyah.app.ui.theme.EmeraldDark
 import com.arabiyyah.app.ui.theme.EmeraldPrimary
 import com.arabiyyah.app.ui.theme.GoldAccent
 import com.arabiyyah.app.ui.theme.GoldContainer
+import com.arabiyyah.app.ui.theme.LocalArabicFontOption
+import com.arabiyyah.app.ui.theme.LocalThemeIsDark
 import com.arabiyyah.app.ui.theme.OnEmeraldContainer
 import com.arabiyyah.app.ui.theme.OnGoldContainer
 
@@ -59,7 +61,8 @@ fun WordPopupDialog(
     audioPlayerManager: AudioPlayerManager,
     onDismiss: () -> Unit
 ) {
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalThemeIsDark.current
+    val arabicFontFamily = LocalArabicFontOption.current.fontFamily
 
     val displayMeaning = when {
         translation.isNotBlank() -> translation
@@ -130,8 +133,9 @@ fun WordPopupDialog(
                     Text(
                         text = vocalizedWord,
                         style = ArabicTitleStyle.copy(
+                            fontFamily = arabicFontFamily,
                             fontSize = 34.sp,
-                            lineHeight = 50.sp,
+                            lineHeight = 52.sp,
                             color = MaterialTheme.colorScheme.primary,
                             textAlign = TextAlign.Center
                         ),

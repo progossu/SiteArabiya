@@ -2,9 +2,38 @@ package com.arabiyyah.app.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.arabiyyah.app.R
+
+val AmiriFontFamily = FontFamily(
+    Font(R.font.amiri_regular, FontWeight.Normal),
+    Font(R.font.amiri_bold, FontWeight.Bold)
+)
+
+val ScheherazadeFontFamily = FontFamily(
+    Font(R.font.scheherazade_new_regular, FontWeight.Normal),
+    Font(R.font.scheherazade_new_bold, FontWeight.Bold)
+)
+
+enum class ArabicFontOption(
+    val key: String,
+    val displayName: String,
+    val sampleLabel: String,
+    val fontFamily: FontFamily
+) {
+    AMIRI("amiri", "Amiri", "Классический насх", AmiriFontFamily),
+    SCHEHERAZADE("scheherazade", "Scheherazade", "Крупный четкий", ScheherazadeFontFamily),
+    SERIF("serif", "Serif", "Системный с засечками", FontFamily.Serif),
+    SANS("sans", "Sans", "Системный без засечек", FontFamily.SansSerif);
+
+    companion object {
+        fun fromKey(key: String?): ArabicFontOption =
+            entries.firstOrNull { it.key == key } ?: AMIRI
+    }
+}
 
 val Typography = Typography(
     displayMedium = TextStyle(
@@ -60,32 +89,32 @@ val Typography = Typography(
 
 // Arabic Vocalized Typography with generous line-height for diacritics
 val ArabicParagraphStyle = TextStyle(
-    fontFamily = FontFamily.Serif,
+    fontFamily = AmiriFontFamily,
     fontWeight = FontWeight.Normal,
-    fontSize = 24.sp,
-    lineHeight = 44.sp,
+    fontSize = 26.sp,
+    lineHeight = 50.sp,
     letterSpacing = 0.sp
 )
 
 val ArabicTitleStyle = TextStyle(
-    fontFamily = FontFamily.Serif,
+    fontFamily = AmiriFontFamily,
     fontWeight = FontWeight.Bold,
     fontSize = 24.sp,
-    lineHeight = 36.sp,
+    lineHeight = 40.sp,
     letterSpacing = 0.sp
 )
 
 val ArabicAyahStyle = TextStyle(
-    fontFamily = FontFamily.Serif,
+    fontFamily = AmiriFontFamily,
     fontWeight = FontWeight.Bold,
-    fontSize = 22.sp,
-    lineHeight = 42.sp,
+    fontSize = 24.sp,
+    lineHeight = 46.sp,
     letterSpacing = 0.sp
 )
 
 val ArabicWordStyle = TextStyle(
-    fontFamily = FontFamily.Serif,
+    fontFamily = AmiriFontFamily,
     fontWeight = FontWeight.SemiBold,
     fontSize = 20.sp,
-    lineHeight = 32.sp
+    lineHeight = 34.sp
 )

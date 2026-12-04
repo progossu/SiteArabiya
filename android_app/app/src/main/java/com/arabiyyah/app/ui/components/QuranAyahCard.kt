@@ -54,6 +54,9 @@ import com.arabiyyah.app.ui.theme.EmeraldDark
 import com.arabiyyah.app.ui.theme.EmeraldPrimary
 import com.arabiyyah.app.ui.theme.GoldAccent
 import com.arabiyyah.app.ui.theme.GoldLight
+import com.arabiyyah.app.ui.theme.LocalArabicFontOption
+import com.arabiyyah.app.ui.theme.LocalArabicFontSizeSp
+import com.arabiyyah.app.ui.theme.LocalThemeIsDark
 import com.arabiyyah.app.ui.theme.QuranAyahBg
 import com.arabiyyah.app.ui.theme.QuranAyahBgDark
 
@@ -69,7 +72,9 @@ fun QuranAyahCard(
     val audioType by audioPlayerManager.currentAudioType.collectAsState()
     val currentQuranKey by audioPlayerManager.currentQuranKey.collectAsState()
 
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalThemeIsDark.current
+    val fontSizeSp = (LocalArabicFontSizeSp.current * 0.92f).coerceIn(20f, 34f)
+    val arabicFontFamily = LocalArabicFontOption.current.fontFamily
     val isStandalonePlaying = isPlaying && audioType == AudioType.QURAN &&
             (currentQuranKey == ayahRef ||
                     audioPlayerManager.resolveQuranAudioPath(ayahRef) ==
@@ -164,6 +169,9 @@ fun QuranAyahCard(
                 Text(
                     text = "﴿ $ayahText ﴾",
                     style = ArabicAyahStyle.copy(
+                        fontFamily = arabicFontFamily,
+                        fontSize = fontSizeSp.sp,
+                        lineHeight = (fontSizeSp * 1.9f).sp,
                         color = if (isDark) Color(0xFFF1F5F9) else EmeraldDark,
                         textAlign = TextAlign.Center
                     ),

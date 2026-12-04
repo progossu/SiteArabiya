@@ -659,11 +659,11 @@ def generate_unit_page(u_num):
     
     # Audio elements
     audio_elements = [
-        f'<audio id="audioMaster" src="audio/u{u_num}_full.mp3?v=fusha_v14" preload="metadata"></audio>'
+        f'<audio id="audioMaster" src="audio/u{u_num}_full.mp3?v=fusha_v15" preload="metadata"></audio>'
     ]
     for p in u['paragraphs']:
         p_id = p['id']
-        audio_elements.append(f'<audio id="audioPara{p_id}" src="audio/u{u_num}_para_{p_id}.mp3?v=fusha_v14" preload="metadata"></audio>')
+        audio_elements.append(f'<audio id="audioPara{p_id}" src="audio/u{u_num}_para_{p_id}.mp3?v=fusha_v15" preload="metadata"></audio>')
     audio_elements_html = '\n  '.join(audio_elements)
     
     # Paragraph cards
@@ -1062,7 +1062,7 @@ def generate_index_page():
           </div>
 
           <div class="unit-card-actions">
-            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u{u_num}_full.mp3?v=fusha_v14', this)" title="Слушать превью урока">▶ Аудио</button>
+            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u{u_num}_full.mp3?v=fusha_v15', this)" title="Слушать превью урока">▶ Аудио</button>
             <a href="unit{u_num}.html" class="btn-open-unit">
               <span>Изучать главу</span>
               <span>→</span>
@@ -1081,18 +1081,18 @@ def generate_index_page():
     apk_download_html = f'''
     <section class="apk-download-card" id="download-app">
       <div class="apk-download-info">
-        <span class="apk-badge">Android • APK v1.5.0 • Офлайн</span>
+        <span class="apk-badge">Android • APK v1.5.1 • Офлайн</span>
         <h2>📱 Скачать мобильное приложение для Android</h2>
         <p>
-          Установите приложение <strong>العربية بين يديك (v1.5.0, 216.6 МБ)</strong> на смартфон или планшет:
+          Установите приложение <strong>العربية بين يديك (v1.5.1, 217 МБ)</strong> на смартфон или планшет:
           все 8 глав, синхронизированное караоке и аудио, пословный перевод, таблицы 181 глагола,
           грамматика и и'раб работают полностью без интернета. Откройте ссылку напрямую или отсканируйте QR-код камерой телефона.
         </p>
         <div class="apk-download-actions">
-          <a href="https://github.com/progossu/SiteArabiya/releases/download/v1.5.0/SiteArabiya-v1.5.0.apk" class="btn-download-apk" download>
-            <span>⬇️ Скачать APK (v1.5.0)</span>
+          <a href="https://github.com/progossu/SiteArabiya/releases/download/v1.5.1/SiteArabiya-v1.5.1.apk" class="btn-download-apk" download>
+            <span>⬇️ Скачать APK (v1.5.1)</span>
           </a>
-          <a href="https://github.com/progossu/SiteArabiya/releases/tag/v1.5.0" target="_blank" rel="noopener" class="btn-release-notes">
+          <a href="https://github.com/progossu/SiteArabiya/releases/tag/v1.5.1" target="_blank" rel="noopener" class="btn-release-notes">
             <span>📋 Страница релиза на GitHub</span>
           </a>
         </div>

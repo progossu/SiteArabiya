@@ -17,6 +17,12 @@ import androidx.compose.ui.platform.LocalContext
 object ThemePreferences {
     private const val PREFS_NAME = "arabiyyah_theme_prefs"
     private const val KEY_IS_DARK = "key_is_dark_mode"
+    private const val KEY_ARABIC_FONT_SIZE = "key_arabic_font_size"
+    private const val KEY_ARABIC_FONT_FAMILY = "key_arabic_font_family"
+
+    const val DEFAULT_FONT_SIZE_SP = 26f
+    const val MIN_FONT_SIZE_SP = 18f
+    const val MAX_FONT_SIZE_SP = 38f
 
     fun getInitialDarkMode(context: Context): Boolean {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -32,10 +38,38 @@ object ThemePreferences {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         prefs.edit().putBoolean(KEY_IS_DARK, isDark).apply()
     }
+
+    fun getArabicFontSize(context: Context): Float {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        return prefs.getFloat(KEY_ARABIC_FONT_SIZE, DEFAULT_FONT_SIZE_SP)
+            .coerceIn(MIN_FONT_SIZE_SP, MAX_FONT_SIZE_SP)
+    }
+
+    fun saveArabicFontSize(context: Context, sizeSp: Float) {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        prefs.edit().putFloat(
+            KEY_ARABIC_FONT_SIZE,
+            sizeSp.coerceIn(MIN_FONT_SIZE_SP, MAX_FONT_SIZE_SP)
+        ).apply()
+    }
+
+    fun getArabicFontOption(context: Context): ArabicFontOption {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        return ArabicFontOption.fromKey(prefs.getString(KEY_ARABIC_FONT_FAMILY, ArabicFontOption.AMIRI.key))
+    }
+
+    fun saveArabicFontOption(context: Context, option: ArabicFontOption) {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        prefs.edit().putString(KEY_ARABIC_FONT_FAMILY, option.key).apply()
+    }
 }
 
 val LocalThemeIsDark = compositionLocalOf { false }
 val LocalThemeToggle = compositionLocalOf<() -> Unit> { {} }
+val LocalArabicFontSizeSp = compositionLocalOf { ThemePreferences.DEFAULT_FONT_SIZE_SP }
+val LocalArabicFontOption = compositionLocalOf { ArabicFontOption.AMIRI }
+val LocalSetArabicFontSize = compositionLocalOf<(Float) -> Unit> { {} }
+val LocalSetArabicFontOption = compositionLocalOf<(ArabicFontOption) -> Unit> { {} }
 
 private val DarkColorScheme = darkColorScheme(
     primary = GoldAccent,
