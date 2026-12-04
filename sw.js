@@ -1,5 +1,5 @@
 // Service Worker for Al-Arabiyyah Bayna Yadayk PWA
-const CACHE_NAME = 'arabiya-pwa-v11';
+const CACHE_NAME = 'arabiya-pwa-v12';
 
 const STATIC_ASSETS = [
   './',

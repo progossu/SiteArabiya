@@ -28,3 +28,7 @@ python verify_site_integrity.py
 
 - [Скачать актуальный APK (v1.5.0) в GitHub Releases](https://github.com/progossu/SiteArabiya/releases/download/v1.5.0/SiteArabiya-v1.5.0.apk)
 - [Страница релиза v1.5.0](https://github.com/progossu/SiteArabiya/releases/tag/v1.5.0)
+
+Сканируйте QR-код камерой телефона для прямой загрузки APK (`v1.5.0`):
+
+![QR-код для скачивания SiteArabiya v1.5.0](icons/apk-download-qr.png)

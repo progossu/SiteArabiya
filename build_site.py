@@ -297,6 +297,139 @@ EXTRA_CSS = """
       color: white;
       border-color: var(--primary);
     }
+
+    /* Android APK Download + QR Card */
+    .apk-download-card {
+      margin-top: 2.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .apk-download-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .apk-badge {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(201, 151, 56, 0.16);
+      color: #996515;
+      border: 1px solid rgba(201, 151, 56, 0.4);
+      margin-bottom: 0.65rem;
+    }
+
+    [data-theme="dark"] .apk-badge {
+      color: var(--accent-light);
+    }
+
+    .apk-download-info h2 {
+      font-size: 1.45rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .apk-download-info p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 1.15rem;
+      max-width: 640px;
+    }
+
+    .apk-download-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn-download-apk {
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.72rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-download-apk:hover {
+      background: var(--primary-light);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .btn-release-notes {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      padding: 0.7rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-release-notes:hover {
+      border-color: var(--primary);
+      background: var(--accent-soft);
+    }
+
+    .apk-qr-box {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      background: #ffffff;
+      padding: 0.85rem;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .apk-qr-box svg {
+      display: block;
+      width: 156px;
+      height: 156px;
+    }
+
+    .apk-qr-caption {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #374151;
+      text-align: center;
+      max-width: 160px;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 768px) {
+      .apk-download-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.35rem;
+      }
+      .apk-qr-box {
+        align-self: center;
+      }
+    }
 """
 
 # Insert EXTRA_CSS before </style>
@@ -526,11 +659,11 @@ def generate_unit_page(u_num):
     
     # Audio elements
     audio_elements = [
-        f'<audio id="audioMaster" src="audio/u{u_num}_full.mp3?v=fusha_v13" preload="metadata"></audio>'
+        f'<audio id="audioMaster" src="audio/u{u_num}_full.mp3?v=fusha_v14" preload="metadata"></audio>'
     ]
     for p in u['paragraphs']:
         p_id = p['id']
-        audio_elements.append(f'<audio id="audioPara{p_id}" src="audio/u{u_num}_para_{p_id}.mp3?v=fusha_v13" preload="metadata"></audio>')
+        audio_elements.append(f'<audio id="audioPara{p_id}" src="audio/u{u_num}_para_{p_id}.mp3?v=fusha_v14" preload="metadata"></audio>')
     audio_elements_html = '\n  '.join(audio_elements)
     
     # Paragraph cards
@@ -929,7 +1062,7 @@ def generate_index_page():
           </div>
 
           <div class="unit-card-actions">
-            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u{u_num}_full.mp3?v=fusha_v13', this)" title="Слушать превью урока">▶ Аудио</button>
+            <button class="btn-preview-audio" onclick="playIndexPreview('audio/u{u_num}_full.mp3?v=fusha_v14', this)" title="Слушать превью урока">▶ Аудио</button>
             <a href="unit{u_num}.html" class="btn-open-unit">
               <span>Изучать главу</span>
               <span>→</span>
@@ -939,6 +1072,36 @@ def generate_index_page():
         cards_html.append(card)
         
     cards_grid_html = '\n'.join(cards_html)
+    apk_qr_svg_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'icons', 'apk-download-qr.svg')
+    apk_qr_svg = ''
+    if os.path.exists(apk_qr_svg_path):
+        with open(apk_qr_svg_path, encoding='utf-8') as qf:
+            apk_qr_svg = qf.read().strip()
+
+    apk_download_html = f'''
+    <section class="apk-download-card" id="download-app">
+      <div class="apk-download-info">
+        <span class="apk-badge">Android • APK v1.5.0 • Офлайн</span>
+        <h2>📱 Скачать мобильное приложение для Android</h2>
+        <p>
+          Установите приложение <strong>العربية بين يديك (v1.5.0, 216.6 МБ)</strong> на смартфон или планшет:
+          все 8 глав, синхронизированное караоке и аудио, пословный перевод, таблицы 181 глагола,
+          грамматика и и'раб работают полностью без интернета. Откройте ссылку напрямую или отсканируйте QR-код камерой телефона.
+        </p>
+        <div class="apk-download-actions">
+          <a href="https://github.com/progossu/SiteArabiya/releases/download/v1.5.0/SiteArabiya-v1.5.0.apk" class="btn-download-apk" download>
+            <span>⬇️ Скачать APK (v1.5.0)</span>
+          </a>
+          <a href="https://github.com/progossu/SiteArabiya/releases/tag/v1.5.0" target="_blank" rel="noopener" class="btn-release-notes">
+            <span>📋 Страница релиза на GitHub</span>
+          </a>
+        </div>
+      </div>
+      <div class="apk-qr-box">
+        {apk_qr_svg}
+        <span class="apk-qr-caption">Сканируйте камерой телефона для загрузки APK</span>
+      </div>
+    </section>'''
     
     index_html = f'''<!DOCTYPE html>
 <html lang="ru" dir="ltr">
@@ -1011,6 +1174,7 @@ def generate_index_page():
     <div class="units-grid">
       {cards_grid_html}
     </div>
+    {apk_download_html}
   </div>
 
   <script>
