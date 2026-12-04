@@ -1081,18 +1081,18 @@ def generate_index_page():
     apk_download_html = f'''
     <section class="apk-download-card" id="download-app">
       <div class="apk-download-info">
-        <span class="apk-badge">Android • APK v1.5.1 • Офлайн</span>
+        <span class="apk-badge">Android • APK v1.6.0 • Офлайн</span>
         <h2>📱 Скачать мобильное приложение для Android</h2>
         <p>
-          Установите приложение <strong>العربية بين يديك (v1.5.1, 217 МБ)</strong> на смартфон или планшет:
+          Установите приложение <strong>العربية بين يديك (v1.6.0, 213 МБ)</strong> на смартфон или планшет:
           все 8 глав, синхронизированное караоке и аудио, пословный перевод, таблицы 181 глагола,
           грамматика и и'раб работают полностью без интернета. Откройте ссылку напрямую или отсканируйте QR-код камерой телефона.
         </p>
         <div class="apk-download-actions">
-          <a href="https://github.com/progossu/SiteArabiya/releases/download/v1.5.1/SiteArabiya-v1.5.1.apk" class="btn-download-apk" download>
-            <span>⬇️ Скачать APK (v1.5.1)</span>
+          <a href="https://github.com/progossu/SiteArabiya/releases/download/v1.6.0/SiteArabiya-v1.6.0.apk" class="btn-download-apk" download>
+            <span>⬇️ Скачать APK (v1.6.0)</span>
           </a>
-          <a href="https://github.com/progossu/SiteArabiya/releases/tag/v1.5.1" target="_blank" rel="noopener" class="btn-release-notes">
+          <a href="https://github.com/progossu/SiteArabiya/releases/tag/v1.6.0" target="_blank" rel="noopener" class="btn-release-notes">
             <span>📋 Страница релиза на GitHub</span>
           </a>
         </div>
