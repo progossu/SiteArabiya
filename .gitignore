@@ -15,6 +15,10 @@ audio/.tts_cache/
 audio/orus_u2/
 audio/orus_u3/
 audio/orus_u4/
+audio/minimax_u5/
+audio/minimax_u6/
+audio/minimax_u7/
+audio/minimax_u8/
 tmp*
 test_*
 anzalahu_*
